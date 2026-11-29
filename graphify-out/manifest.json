@@ -1110,9 +1110,9 @@
     "semantic_hash": ""
   },
   "frontend/e2e/saved.spec.ts": {
-    "mtime": 1795979555.5538673,
-    "seen": 1795979617.058503,
-    "ast_hash": "fced3e09148b4fd1abc403c3f18bc86f",
+    "mtime": 1795980675.971738,
+    "seen": 1795980728.4624627,
+    "ast_hash": "923c6a9722ce7c96b079d51ab2150906",
     "semantic_hash": ""
   },
   "frontend/src/components/JobList.tsx": {
