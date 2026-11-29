@@ -1,28 +1,44 @@
-"""One loader per raw source (user story US-11).
+"""Loaders: the team's cleaned dataset (and our own API collection) -> staging rows.
 
-Each loader reads ONE raw file and returns a DataFrame with the same
-"staging" columns (STAGING_COLUMNS). Nothing is cleaned here except what is
-specific to that source (e.g. unpacking the JSON-like company field of
-startup.jobs). The shared cleaning rules live in clean_utils.py and are
-applied once, to all sources together, in pipeline.py.
+The input is the team's audited file `data/raw/jobs_cleaned_audited.csv.gz`
+(775,155 rows, one per row of the seven original source files). Each of its
+rows keeps the untouched source row in `source_row_json`; the team's cleaning
+adds whitespace-normalized title/company (`title_clean`, `company_clean`) and a
+country rebuilt from the real location (`country_standardized`).
 
-Adding a new source = write a new `load_xxx()` function + add it to LOADERS.
+Every source keeps its own mapping function (US-11): it receives that source's
+original rows - with the team's cleaned title, company and country already put
+in place of the raw ones - and returns a DataFrame with the same "staging"
+columns (STAGING_COLUMNS). Nothing is cleaned here except what is specific to
+one source (e.g. unpacking the JSON-like company field of startup.jobs). The
+shared cleaning rules live in clean_utils.py and are applied once, to all
+sources together, in pipeline.py.
+
+The team file also carries salary amounts the team *generated*
+(`salary_value_type = estimated_synthetic`, 715k rows). They are not pay from
+any posting or salary survey, so they are not loaded: salaries come from the
+original source rows only, exactly as before.
+
+Adding a new source = write a mapping function + add it to TEAM_SOURCES (or a
+new loader to LOADERS for data that is not in the team file).
 """
 from __future__ import annotations
 
 import ast
+import json
 from pathlib import Path
+from typing import Callable, NamedTuple
 
+import duckdb
 import numpy as np
 import pandas as pd
 
-from clean_utils import parse_skill_list
-
 RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
+TEAM_FILE = RAW / "jobs_cleaned_audited.csv.gz"
 
 STAGING_COLUMNS = [
-    "source_dataset",     # which raw file the row came from
-    "source_platform",    # the job board / API inside that file (LinkedIn, jooble ...)
+    "source_dataset",     # which source the row came from
+    "source_platform",    # the job board / API inside that source (LinkedIn, jooble ...)
     "source_record_id",   # id inside the source, if any
     "title", "company", "location", "city", "country_raw",
     "work_mode_raw",      # explicit remote/on-site information, if the source has it
@@ -45,36 +61,37 @@ def _finish(df: pd.DataFrame) -> pd.DataFrame:
     return df[STAGING_COLUMNS]
 
 
-def _api_board_file(after_name: str, before_name: str, dataset: str) -> pd.DataFrame:
-    """Shared reader for the three files that use the same 16-column API layout
-    (Jooble/Careerjet, remote boards, startup.jobs). The original file (before
-    the team added skills) gives the observed skills of each posting."""
-    after = pd.read_csv(RAW / after_name, low_memory=False)
-    before = pd.read_csv(RAW / before_name, usecols=["id", "skills"]).set_index("id")["skills"]
-    return after.assign(
-        source_dataset=dataset, source_platform=after["source"], source_record_id=after["id"],
-        location=after["location_raw"], country_raw=after["country"], job_type_raw=after["job_type"],
-        skills_raw=after["skills"], skills_observed_raw=after["id"].map(before),
-        salary_text=after["salary"], salary_is_estimate=False,
-        posted_raw=after["updated"], url=after["link"], role_hint=after["category"],
-    )
+def _num(s: pd.Series) -> pd.Series:
+    """Source values arrive as text in source_row_json ('136000.0', '')."""
+    return pd.to_numeric(s, errors="coerce")
 
 
 # ---------------------------------------------------------------------------
-def load_jooble_careerjet() -> pd.DataFrame:
+# One mapping per original source. `df` = that source's original rows.
+def _api_board_file(df: pd.DataFrame, dataset: str) -> pd.DataFrame:
+    """Shared mapping for the three sources with the same 16-column API layout
+    (Jooble/Careerjet, remote boards, startup.jobs). `skills_before` is the
+    skill list of the file as collected, before the team added skills (the
+    team's `skills_base_raw`): it gives the observed skills of each posting."""
+    return df.assign(
+        source_dataset=dataset, source_platform=df["source"], source_record_id=df["id"],
+        location=df["location_raw"], country_raw=df["country"], job_type_raw=df["job_type"],
+        skills_raw=df["skills"], skills_observed_raw=df["skills_before"],
+        salary_text=df["salary"], salary_is_estimate=False,
+        posted_raw=df["updated"], url=df["link"], role_hint=df["category"],
+    )
+
+
+def map_jooble_careerjet(df: pd.DataFrame) -> pd.DataFrame:
     """Jooble + Careerjet REST APIs, foreign (non-Arab) countries. 18.6k rows.
     Descriptions are API *snippets* (short, with '...'), not full texts."""
-    df = _api_board_file("tech_jobs_jooble_careerjet_AGNABY_after_adding_skills.csv",
-                         "tech_jobs_jooble_careerjet_AGNABY.csv", "jooble_careerjet_foreign")
-    return _finish(df)
+    return _finish(_api_board_file(df, "jooble_careerjet_foreign"))
 
 
-def load_remote_boards() -> pd.DataFrame:
+def map_remote_boards(df: pd.DataFrame) -> pd.DataFrame:
     """RemoteOK, We Work Remotely, Himalayas, Arbeitnow, Jobicy, Remotive. 1.1k rows.
     Every row comes from a remote job board -> work_mode_raw = Remote."""
-    df = _api_board_file("remote_tech_jobs_foreign_after_adding_skills.csv",
-                         "remote_tech_jobs_foreign.csv", "remote_boards")
-    return _finish(df.assign(work_mode_raw="Remote"))
+    return _finish(_api_board_file(df, "remote_boards").assign(work_mode_raw="Remote"))
 
 
 def _literal(value) -> dict:
@@ -86,12 +103,11 @@ def _literal(value) -> dict:
         return {}
 
 
-def load_startup_jobs() -> pd.DataFrame:
+def map_startup_jobs(df: pd.DataFrame) -> pd.DataFrame:
     """startup.jobs API. 3.5k rows, no descriptions.
     `company` and `location_raw` are Python-dict strings; the raw `city` and
     `state_region` columns are broken pieces of that dict, so we re-parse it."""
-    df = _api_board_file("startup_jobs_foreign_after_adding_skills.csv",
-                         "startup_jobs_foreign.csv", "startup_jobs")
+    df = _api_board_file(df, "startup_jobs")
     loc = df["location_raw"].map(_literal)
     df["company"] = df["company"].map(lambda v: _literal(v).get("name", v))
     df["city"] = loc.map(lambda d: d.get("city"))
@@ -127,7 +143,7 @@ def _merged_observed_skills(skills: pd.Series, source: pd.Series, added: pd.Seri
     return pd.Series(observed, index=skills.index)
 
 
-def load_merged_45k() -> pd.DataFrame:
+def map_merged_45k(df: pd.DataFrame) -> pd.DataFrame:
     """The team's merged Excel file (45.6k rows) = two different origins:
 
     * File 1 'all_tech_jobs'  (6.7k)  - API/board postings with descriptions, 2026
@@ -136,17 +152,16 @@ def load_merged_45k() -> pd.DataFrame:
       SEARCH location (21k rows say 'Sudan' but are US jobs). The team's
       `country` column was rebuilt from the real location, so we use that.
     """
-    df = pd.read_excel(RAW / "Merged_Tech_Jobs_45k_skills_enriched_AFTER_ADDING_SKILLS.xlsx")
     file2 = df["record_origin"].str.startswith("File 2")
     is_estimate = _merged_salary_is_estimate(df["salary_source"])
     has_salary = ~df["salary_source"].fillna("No data").str.startswith("No data")
 
     # File 2 original salaries come as numbers (Kaggle dataset, USD).
-    year, hour = df["salary_year_avg"], df["salary_hour_avg"]
+    year, hour = _num(df["salary_year_avg"]), _num(df["salary_hour_avg"])
     numeric = file2 & ~is_estimate & (year.notna() | hour.notna())
     value = year.fillna(hour)
 
-    wfh = df["job_work_from_home"].map({1.0: "Remote", 0.0: "On-site"})
+    wfh = _num(df["job_work_from_home"]).map({1.0: "Remote", 0.0: "On-site"})
     out = pd.DataFrame({
         "source_dataset": np.where(file2, "kaggle_2023_arab_search", "all_tech_jobs"),
         "source_platform": df["source"].str.replace(r"^via\s+", "", regex=True),
@@ -156,7 +171,8 @@ def load_merged_45k() -> pd.DataFrame:
         "work_mode_raw": wfh.where(file2, np.where(df["country"].eq("Worldwide"), "Remote", None)),
         "job_type_raw": df["job_type"], "description": df["description"],
         "skills_raw": df["skills"],
-        "skills_observed_raw": _merged_observed_skills(df["skills"], df["skills_source"], df["skills_added_count"]),
+        "skills_observed_raw": _merged_observed_skills(df["skills"], df["skills_source"],
+                                                       _num(df["skills_added_count"])),
         "salary_text": df["salary"].where(has_salary & ~numeric),
         "salary_min": value.where(numeric), "salary_max": value.where(numeric),
         "salary_currency": np.where(numeric, "USD", None),
@@ -169,22 +185,18 @@ def load_merged_45k() -> pd.DataFrame:
     return _finish(out)
 
 
-def load_international() -> pd.DataFrame:
+def map_international(df: pd.DataFrame) -> pd.DataFrame:
     """Kaggle 'data jobs 2023' dataset (Google Jobs), non-Arab search locations.
     705.9k rows - the largest source. No descriptions and no URLs; salaries are
     yearly or hourly averages in USD; skills come from the dataset (original)."""
-    cols = ["job_title_short", "job_title", "job_location", "job_via", "job_schedule_type",
-            "job_work_from_home", "search_location", "job_posted_date", "job_country",
-            "salary_year_avg", "salary_hour_avg", "company_name", "job_skills"]
-    df = pd.read_csv(RAW / "International_Tech_Jobs_Filtered.csv", usecols=cols, low_memory=False)
-    year, hour = df["salary_year_avg"], df["salary_hour_avg"]
+    year, hour = _num(df["salary_year_avg"]), _num(df["salary_hour_avg"])
     has_salary = year.notna() | hour.notna()
     out = pd.DataFrame({
         "source_dataset": "kaggle_2023_international",
         "source_platform": df["job_via"].str.replace(r"^via\s+", "", regex=True),
         "title": df["job_title"], "company": df["company_name"],
         "location": df["job_location"], "country_raw": df["job_country"],
-        "work_mode_raw": np.where(df["job_work_from_home"], "Remote", "On-site"),
+        "work_mode_raw": np.where(df["job_work_from_home"].eq("True"), "Remote", "On-site"),
         "job_type_raw": df["job_schedule_type"],
         "skills_raw": df["job_skills"], "skills_observed_raw": df["job_skills"],
         "salary_min": year.fillna(hour), "salary_max": year.fillna(hour),
@@ -197,7 +209,7 @@ def load_international() -> pd.DataFrame:
     return _finish(out)
 
 
-def load_arab_jobs() -> pd.DataFrame:
+def map_arab_jobs(df: pd.DataFrame) -> pd.DataFrame:
     """Arab-market postings (439 rows) from three sub-files: Wuzzuf-style
     'arab_tech_jobs', the 'arab_tech_jobs_strict' ATS export and the
     'ArabJobs_Tech_Only' Arabic corpus.
@@ -207,12 +219,13 @@ def load_arab_jobs() -> pd.DataFrame:
     ' - ' segments (area, city) are removed from the title.
     Salaries: `salary_basis == 'posted'` is real pay, everything else is a
     benchmark the team added (monthly, local currency)."""
-    df = pd.read_csv(RAW / "arab_tech_jobs_skills_enriched_AFTER_ADDING_SKILLS_439.csv")
+    df = df.copy()
     arabjobs = df["source_file"].eq("ArabJobs_Tech_Only")
     parts = df["title"].str.split(" - ")
     df.loc[arabjobs, "title"] = parts[arabjobs].map(lambda p: " - ".join(p[:-2]) if len(p) >= 3 else " - ".join(p))
 
-    salary_known = df["salary_local"].notna()
+    salary_local = _num(df["salary_local"])
+    salary_known = salary_local.notna()
     out = pd.DataFrame({
         "source_dataset": "arab_jobs",
         "source_platform": df["platform"].fillna(df["source_file"]),
@@ -223,8 +236,8 @@ def load_arab_jobs() -> pd.DataFrame:
         "job_type_raw": df["job_type"], "description": df["description"],
         # `skills_original` is the posting's own skills field before the team edited it
         "skills_raw": df["skills"], "skills_observed_raw": df["skills_original"],
-        "salary_min": df["salary_local"].where(salary_known),
-        "salary_max": df["salary_local"].where(salary_known),
+        "salary_min": salary_local.where(salary_known),
+        "salary_max": salary_local.where(salary_known),
         "salary_currency": df["salary_currency"].where(salary_known),
         "salary_period": np.where(salary_known, "month", None),
         "salary_is_estimate": salary_known & ~df["salary_basis"].eq("posted"),
@@ -234,9 +247,8 @@ def load_arab_jobs() -> pd.DataFrame:
     return _finish(out)
 
 
-def load_cybersecurity() -> pd.DataFrame:
+def map_cybersecurity(df: pd.DataFrame) -> pd.DataFrame:
     """Hand-collected cybersecurity postings in the Gulf and Egypt (58 rows)."""
-    df = pd.read_csv(RAW / "cybersecurity_jobs_expanded_6_columns.csv")
     out = pd.DataFrame({
         "source_dataset": "cybersecurity_manual", "source_platform": "manual collection",
         "title": df["job_title"], "company": df["company_name"],
@@ -246,6 +258,63 @@ def load_cybersecurity() -> pd.DataFrame:
         "role_hint": "Cybersecurity",
     })
     return _finish(out)
+
+
+class TeamSource(NamedTuple):
+    """How one source of the team file maps to staging rows: the mapping
+    function and the names of the original columns that the team's cleaned
+    title / company / country replace."""
+    mapping: Callable[[pd.DataFrame], pd.DataFrame]
+    title: str
+    company: str
+    country: str
+
+
+# team `source_dataset` -> mapping (keys are the team's names; our own names,
+# which the dashboard and the cohort rule use, are set by each mapping)
+TEAM_SOURCES = {
+    "international_jobs": TeamSource(map_international, "job_title", "company_name", "job_country"),
+    "merged_tech_jobs": TeamSource(map_merged_45k, "title", "company", "country"),
+    "jooble_careerjet_jobs": TeamSource(map_jooble_careerjet, "title", "company", "country"),
+    "remote_tech_jobs": TeamSource(map_remote_boards, "title", "company", "country"),
+    "startup_jobs": TeamSource(map_startup_jobs, "title", "company", "country"),
+    "arab_tech_jobs": TeamSource(map_arab_jobs, "title", "company", "country"),
+    "cybersecurity_jobs": TeamSource(map_cybersecurity, "job_title", "company_name", "country"),
+}
+
+
+def load_team_cleaned(path: Path | None = None) -> pd.DataFrame:
+    """The team's audited dataset -> staging rows of all seven sources."""
+    path = path or TEAM_FILE
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Team dataset not found: {path}\n"
+            "Download jobs.csv.gz (= jobs_cleaned_audited.csv.gz) from the team's "
+            "Job_Market_Project folder and save it there.")
+    con = duckdb.connect()
+    team = con.execute(
+        """SELECT source_dataset, title_clean, company_clean, country_standardized,
+                  skills_base_raw, source_row_json
+           FROM read_csv(?, header=true, all_varchar=true, max_line_size=50000000, parallel=false)""",
+        [str(path)]).df()
+    con.close()
+    unknown = set(team["source_dataset"]) - set(TEAM_SOURCES)
+    if unknown:
+        raise ValueError(f"Team file has sources with no mapping in TEAM_SOURCES: {sorted(unknown)}")
+
+    frames = []
+    for name, src in TEAM_SOURCES.items():
+        part = team[team["source_dataset"].eq(name)]
+        if part.empty:
+            continue
+        rows = pd.DataFrame.from_records([json.loads(s) for s in part["source_row_json"]], index=part.index)
+        rows = rows.replace("", np.nan)
+        rows[src.title] = part["title_clean"]
+        rows[src.company] = part["company_clean"]
+        rows[src.country] = part["country_standardized"]
+        rows["skills_before"] = part["skills_base_raw"]
+        frames.append(src.mapping(rows))
+    return pd.concat(frames, ignore_index=True)
 
 
 FRESH = RAW / "fresh"
@@ -278,12 +347,6 @@ def load_fresh() -> pd.DataFrame:
 
 
 LOADERS = {
-    "jooble_careerjet_foreign": load_jooble_careerjet,
-    "remote_boards": load_remote_boards,
-    "startup_jobs": load_startup_jobs,
-    "merged_45k": load_merged_45k,
-    "kaggle_2023_international": load_international,
-    "arab_jobs": load_arab_jobs,
-    "cybersecurity_manual": load_cybersecurity,
+    "team_cleaned": load_team_cleaned,
     "fresh_api_collection": load_fresh,
 }

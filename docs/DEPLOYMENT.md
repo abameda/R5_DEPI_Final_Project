@@ -3,7 +3,7 @@
 ## Local (recommended for the DEPI demo)
 
 Requirements: Python 3.12+ (developed on 3.14), Node.js 20+ (developed on 24), ~2 GB free
-disk, the raw files from the team Drive.
+disk, the team's cleaned dataset (`jobs.csv.gz` from the team's OneDrive folder).
 
 ```bash
 # 1. Python environment
@@ -11,8 +11,8 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 
-# 2. Data: unzip "before cleaning.zip" into data/raw/, then
-python src/pipeline.py            # ~2-3 min -> data/processed/ + reports/
+# 2. Data: save the team's jobs.csv.gz as data/raw/jobs_cleaned_audited.csv.gz, then
+python src/pipeline.py            # ~4 min   -> data/processed/ + reports/
 python src/build_analytics.py     # ~3 s     -> data/analytics/jmi.duckdb
 
 # 3. Front end

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-14T15:37:26",
+  "generated_at": "2026-11-29T20:19:57",
   "stages": [
     {
       "stage": "1. raw rows loaded (all sources)",
@@ -11,19 +11,19 @@
     },
     {
       "stage": "6. after dropping missing-title & non-tech rows",
-      "rows": 776050
+      "rows": 776051
     },
     {
       "stage": "7a. after removing exact duplicates",
-      "rows": 773632
+      "rows": 773633
     },
     {
       "stage": "7b. after removing near-duplicates (title+company+location)",
-      "rows": 591142
+      "rows": 591143
     }
   ],
   "dropped": {
-    "missing title": 5,
+    "missing title": 4,
     "non-tech roles (FR-10)": 1776
   },
   "raw_rows_by_source": {
@@ -43,11 +43,11 @@
       "United States": 17065,
       "Remote (Anywhere)": 3902,
       "Other/Unknown": 134,
-      "Unknown": 36,
+      "(missing)": 36,
       "Lebanon": 2,
       "Jordan": 1,
       "Oman": 1
     }
   },
-  "runtime_seconds": 283.0
+  "runtime_seconds": 255.4
 }

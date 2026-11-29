@@ -1,25 +1,36 @@
 # Data catalog
 
 Inventory of every dataset the dashboard uses, its fields, coverage and limits.
-Figures are from the pipeline run of 2026-10-25 (`reports/pipeline_stats.json`,
+Figures are from the pipeline run of 2026-11-29 (`reports/pipeline_stats.json`,
 `reports/data_quality_report.md`) and the analytical store built from it.
 
 ## 1. Sources
 
-| # | Raw file (`data/raw/`) | Raw rows | Kept (unique) | Origin | Period | What it contributes |
+Input: the team's cleaned and audited dataset `data/raw/jobs_cleaned_audited.csv.gz`
+(775,155 rows = every row of the seven original files below, each with its untouched source
+row in `source_row_json` and the team's cleaned title, company and country), plus our own API
+collection in `data/raw/fresh/`. `src/loaders.py` rebuilds each original row and maps it with
+that source's own rules. The team's generated salaries (`estimated_synthetic`) are not used.
+
+Built from the team file on 2026-11-29, the result matches the previous build from the
+separate raw files: 591,143 vs 591,142 unique postings, every field of every matching
+posting identical. The team's whitespace fixes to company names changed which duplicate is
+kept in 11 cases.
+
+| # | Original file (team `source_dataset`) | Raw rows | Kept (unique) | Origin | Period | What it contributes |
 |---|---|---:|---:|---|---|---|
-| 1 | `International_Tech_Jobs_Filtered.csv` | 705,866 | 539,403 | Kaggle "data jobs 2023" (Google Jobs), non-Arab search locations | Jan–Dec 2023 | Bulk of the sample; data roles only; skills + `job_type_skills` categories; salaries for ~5% |
-| 2 | `Merged_Tech_Jobs_45k_skills_enriched_AFTER_ADDING_SKILLS.xlsx` — File 2 rows | 38,898 | 31,600 | Same Kaggle dataset, Arab search locations | Jan–Dec 2023 | Arab-market 2023 postings; team-attached salary benchmarks |
+| 1 | `International_Tech_Jobs_Filtered.csv` (`international_jobs`) | 705,866 | 539,408 | Kaggle "data jobs 2023" (Google Jobs), non-Arab search locations | Jan–Dec 2023 | Bulk of the sample; data roles only; skills + `job_type_skills` categories; salaries for ~5% |
+| 2 | `Merged_Tech_Jobs_45k_skills_enriched_AFTER_ADDING_SKILLS.xlsx` — File 2 rows (`merged_tech_jobs`) | 38,898 | 31,596 | Same Kaggle dataset, Arab search locations | Jan–Dec 2023 | Arab-market 2023 postings; team-attached salary benchmarks |
 | 3 | same `.xlsx` — File 1 rows ("all_tech_jobs") | 6,693 | 3,535 | Team's API/board collection with descriptions | mostly 2026 | Descriptions, URLs, team-added skills |
 | 4 | `tech_jobs_jooble_careerjet_AGNABY[_after_adding_skills].csv` | 18,583 | 9,101 | Jooble + Careerjet REST APIs | Dec 2025 – Oct 2026 | Current international postings; description snippets; salaries for ~32% |
-| 5 | `startup_jobs_foreign[_after_adding_skills].csv` | 3,543 | 3,426 | startup.jobs API | Oct 2026 | Startup postings; salaries for ~44% |
+| 5 | `startup_jobs_foreign[_after_adding_skills].csv` | 3,543 | 3,423 | startup.jobs API | Oct 2026 | Startup postings; salaries for ~44% |
 | 6 | `remote_tech_jobs_foreign[_after_adding_skills].csv` | 1,075 | 1,006 | RemoteOK, WWR, Himalayas, Arbeitnow, Jobicy, Remotive | 2024–2026 | Remote postings with full descriptions |
 | 7 | `arab_tech_jobs_skills_enriched_AFTER_ADDING_SKILLS_439.csv` | 439 | 416 | Wuzzuf-style boards, ATS exports, ArabJobs corpus | 2024–2026 | Arabic text, local salaries (EGP/SAR/AED…) |
 | 8 | `cybersecurity_jobs_expanded_6_columns.csv` | 58 | 58 | Manual collection (Gulf, Egypt) | undated | Cybersecurity roles |
 | 9 | `fresh/<date>/<source>.csv` (`src/collectors.py`) | 2,676 | 2,600 | Official public job APIs: Arbeitnow, Himalayas, Jobicy, Remote OK, Remotive, and employers' careers pages on Greenhouse, Lever, Ashby, SmartRecruiters ([DATA_SOURCES.md](DATA_SOURCES.md)) | Nov 2026, re-runnable | Current postings with full descriptions; skills found in the posting text; mostly Europe and remote (9 in Egypt, 28 Arab-market) |
 
-Raw total 777,831 rows → 776,050 after dropping untitled and non-tech rows →
-773,632 after exact de-duplication → **591,142 unique postings** after near-duplicate
+Raw total 777,831 rows → 776,051 after dropping untitled and non-tech rows →
+773,633 after exact de-duplication → **591,143 unique postings** after near-duplicate
 merging (104,781 postings were found on more than one listing; `duplicate_count`,
 `sources` and the `job_listings` table keep that evidence).
 
@@ -38,8 +49,8 @@ approximations except where marked exact).
 
 | Column | Type | Null | Distinct | Meaning |
 |---|---|---:|---:|---|
-| `jid` | int | 0% | 591,142 (exact) | Store-only integer key used for joins |
-| `job_id` | text | 0% | 591,142 (exact) | Stable 16-char hash id from the pipeline |
+| `jid` | int | 0% | 591,143 (exact) | Store-only integer key used for joins |
+| `job_id` | text | 0% | 591,143 (exact) | Stable 16-char hash id from the pipeline |
 | `title` | text | 0% | ~215k | Cleaned title (encoding fixed, Arabic normalized, gender tags removed) |
 | `company` | text | 0% | ~137k | Employer as given; may be a job board or "Confidential" (see `company_is_placeholder`) |
 | `role_category` | text | 0% | 17 (exact) | Keyword rule on the title (`clean_utils.ROLE_RULES`), source hint as fallback |

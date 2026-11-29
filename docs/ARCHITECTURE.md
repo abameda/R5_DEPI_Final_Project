@@ -4,7 +4,8 @@
 
 ```
 data/raw/*  ──►  src/pipeline.py  ──►  data/processed/           ──►  src/build_analytics.py  ──►  data/analytics/jmi.duckdb
- (8 files)       loaders + clean_utils    jobs_clean.csv               (adds keys, cohorts,            (read-only store, ~70 MB)
+ (team file      loaders + clean_utils    jobs_clean.csv               (adds keys, cohorts,            (read-only store, ~70 MB)
+  + fresh/)
                  + skill_taxonomy         job_skills.csv (is_observed)  salary kinds, flags, meta)              │
                                           skills_dim.csv                                                     ▼
                  reports/data_quality_report.md                                                     api/ (FastAPI)
