@@ -123,7 +123,7 @@ SORTS = {
 }
 LIST_COLUMNS = """job_id, jid, title, company, company_is_placeholder, role_category, seniority, country, city,
     location, region, market_type, work_mode, job_type, language, salary_kind, salary_usd_annual,
-    salary_min, salary_max, salary_currency, salary_period, posted_date, cohort, source_dataset,
+    salary_team_estimate_usd, salary_min, salary_max, salary_currency, salary_period, posted_date, cohort, source_dataset,
     source_platform, duplicate_count, url, skills_count, skills_observed_count"""
 MAX_OFFSET = 10_000
 

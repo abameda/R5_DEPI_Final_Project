@@ -17,6 +17,7 @@ def quality(store: Store) -> dict:
                min(posted_date) AS first_posted, max(posted_date) AS last_posted,
                count(*) FILTER (WHERE salary_kind = 'advertised') AS advertised_salary,
                count(*) FILTER (WHERE salary_kind = 'benchmark') AS benchmark_salary,
+               count(*) FILTER (WHERE salary_kind = 'team_estimate') AS team_estimate_salary,
                count(*) FILTER (WHERE skills_enriched) AS skills_enriched,
                count(DISTINCT country) AS countries,
                {missing_sql}

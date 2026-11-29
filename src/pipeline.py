@@ -83,7 +83,7 @@ FINAL_COLUMNS = [
     "language", "description", "description_length",
     "skills", "skills_count", "skills_observed_count", "skills_enriched",
     "salary_min", "salary_max", "salary_currency", "salary_period",
-    "salary_usd_annual", "salary_is_estimate",
+    "salary_usd_annual", "salary_is_estimate", "salary_team_estimate_usd",
     "posted_date", "posted_year",
     "source_dataset", "source_platform", "sources", "duplicate_count",
     "url", "search_keyword",
@@ -383,6 +383,10 @@ def quality_report(raw: pd.DataFrame, clean: pd.DataFrame, skills_long: pd.DataF
         "`job_skills.is_observed == True` (per skill) rather than dropping whole postings.",
         "- `salary_is_estimate = True` means a **market benchmark** (Paylab, Indeed, BLS ...) "
         "was attached, not the posting's own pay. Use only `salary_is_estimate == False` for pay analysis.",
+        f"- `salary_team_estimate_usd` ({clean['salary_team_estimate_usd'].notna().sum():,} rows) is a salary the "
+        "team **generated** for postings that state no pay: the median real salary of the same role family "
+        "and seniority, so many postings share one value. It is not pay from any posting or salary survey; "
+        "never add it to `salary_usd_annual`.",
         "- Currency conversion uses fixed approximate rates (`USD_PER_UNIT` in `src/clean_utils.py`).",
         "- Jooble/Careerjet descriptions are short API snippets, not full job texts.",
         "- Role category is a keyword rule on the title (baseline); the ML classifier (WP7) should improve it.",

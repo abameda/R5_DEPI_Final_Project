@@ -84,6 +84,10 @@ def generate(n: int, seed: int) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFram
             local = usd / USD[currency] / (12 if per == "month" else 1)
             smin, smax, cur = round(local * 0.9), round(local * 1.1), currency
             estimate = salary_kind >= 0.25
+        # like the team file: postings with no pay get one generated value per role and seniority
+        # (computed without the random generator so every other synthetic value stays the same)
+        team_estimate = (np.nan if not np.isnan(smin) or source == "fresh_api_collection"
+                         else (60_000 + 7_000 * list(ROLES).index(role)) * (1.3 if seniority == "Senior" else 1))
         boards = list(rng.choice(list(BOARDS), int(rng.integers(1, 4)), replace=False, p=list(BOARDS.values())))
         listing_rows += [{"job_id": job_id, "platform": b, "source_platform": b, "source_dataset": source,
                           "url": None, "posted_date": date.date()} for b in boards]
@@ -98,7 +102,7 @@ def generate(n: int, seed: int) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFram
             "description_length": 54, "skills": "; ".join(skills) or None, "skills_count": len(skills),
             "skills_observed_count": len(observed), "skills_enriched": len(observed) < len(skills),
             "salary_min": smin, "salary_max": smax, "salary_currency": cur, "salary_period": per,
-            "salary_usd_annual": usd, "salary_is_estimate": estimate,
+            "salary_usd_annual": usd, "salary_is_estimate": estimate, "salary_team_estimate_usd": team_estimate,
             "posted_date": date.date(), "posted_year": date.year, "source_dataset": source,
             "source_platform": boards[0], "sources": "; ".join(sorted(boards)), "duplicate_count": len(boards),
             "url": None, "search_keyword": None,

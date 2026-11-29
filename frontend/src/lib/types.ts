@@ -65,7 +65,7 @@ export interface Job {
   job_id: string; title: string; company: string | null; company_is_placeholder: boolean; role_category: string;
   seniority: string; country: string | null; city: string | null; location: string | null; region: string;
   market_type: string; work_mode: string; job_type: string; language: string; salary_kind: string;
-  salary_usd_annual: number | null; salary_min: number | null; salary_max: number | null;
+  salary_usd_annual: number | null; salary_team_estimate_usd: number | null; salary_min: number | null; salary_max: number | null;
   salary_currency: string | null; salary_period: string | null; posted_date: string | null; cohort: string;
   source_dataset: string; source_platform: string | null; duplicate_count: number; url: string | null;
   skills_count: number; skills_observed_count: number; skill_list: SkillChip[];

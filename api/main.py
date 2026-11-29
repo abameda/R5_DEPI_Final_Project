@@ -246,7 +246,7 @@ def career_roadmap(f: F, target_role: Annotated[str, Query(max_length=60)],
                   role=target_role, have=sorted(set(have)))
 
 # --- salary ----------------------------------------------------------------
-Kind = Literal["advertised", "benchmark"]
+Kind = Literal["advertised", "benchmark", "team_estimate"]
 Periods = Annotated[list[str], Query(max_length=5)]
 
 

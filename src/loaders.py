@@ -15,9 +15,13 @@ shared cleaning rules live in clean_utils.py and are applied once, to all
 sources together, in pipeline.py.
 
 The team file also carries salary amounts the team *generated*
-(`salary_value_type = estimated_synthetic`, 715k rows). They are not pay from
-any posting or salary survey, so they are not loaded: salaries come from the
-original source rows only, exactly as before.
+(`salary_value_type = estimated_synthetic`, 715k rows): for postings that state
+no pay, the median of the real salaries for the same role family and seniority
+(`salary_estimation_method = synthetic_global_family_seniority_median`). They
+are not pay from any posting or salary survey, so they never enter the salary
+fields: posting and benchmark salaries come from the original source rows only.
+The generated amount is kept in its own column, `salary_team_estimate_usd`, so
+the dashboard can show it as a clearly labelled team estimate.
 
 Adding a new source = write a mapping function + add it to TEAM_SOURCES (or a
 new loader to LOADERS for data that is not in the team file).
@@ -48,6 +52,7 @@ STAGING_COLUMNS = [
     "salary_text",        # free salary text to parse, OR the numeric fields below
     "salary_min", "salary_max", "salary_currency", "salary_period",
     "salary_is_estimate", # True = market benchmark added by the team, not the posting's pay
+    "salary_team_estimate_usd",  # annual USD the team generated for a posting with no pay (never mixed in)
     "posted_raw", "url", "search_keyword",
     "role_hint",          # a category the source already gives (used as fallback)
 ]
@@ -294,7 +299,9 @@ def load_team_cleaned(path: Path | None = None) -> pd.DataFrame:
     con = duckdb.connect()
     team = con.execute(
         """SELECT source_dataset, title_clean, company_clean, country_standardized,
-                  skills_base_raw, source_row_json
+                  skills_base_raw, source_row_json,
+                  CASE WHEN salary_value_type = 'estimated_synthetic'
+                       THEN salary_annual_salary_usd END AS team_estimate_usd
            FROM read_csv(?, header=true, all_varchar=true, max_line_size=50000000, parallel=false)""",
         [str(path)]).df()
     con.close()
@@ -313,7 +320,9 @@ def load_team_cleaned(path: Path | None = None) -> pd.DataFrame:
         rows[src.company] = part["company_clean"]
         rows[src.country] = part["country_standardized"]
         rows["skills_before"] = part["skills_base_raw"]
-        frames.append(src.mapping(rows))
+        mapped = src.mapping(rows)  # one staging row per source row, same order
+        mapped["salary_team_estimate_usd"] = _num(part["team_estimate_usd"]).to_numpy()
+        frames.append(mapped)
     return pd.concat(frames, ignore_index=True)
 
 

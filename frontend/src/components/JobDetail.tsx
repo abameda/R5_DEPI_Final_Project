@@ -93,6 +93,11 @@ function Facts({ j }: { j: Job }) {
         ) : j.salary_kind === "benchmark" ? (
           <p className="mt-0.5 text-sm text-ink-2"><span className="kpi text-lg font-semibold text-ink-2">{fmtUsdFull(j.salary_usd_annual)}</span>{" "}
             <Pill tone="warn">{t("Benchmark, not this posting’s pay", "قيمة مرجعية، لا راتب هذا الإعلان")}</Pill></p>
+        ) : j.salary_kind === "team_estimate" ? (
+          <p className="mt-0.5 text-sm text-ink-2"><span className="kpi text-lg font-semibold text-ink-2">{fmtUsdFull(j.salary_team_estimate_usd)}</span>{" "}
+            <Pill tone="warn">{t("Team estimate, not this posting’s pay", "تقدير من الفريق، لا راتب هذا الإعلان")}</Pill>
+            <span className="mt-1 block max-w-md text-xs text-ink-3">{t("The posting states no pay. The team filled in the median real salary for this role and seniority, so many postings share this number.",
+              "الإعلان لا يذكر الأجر. وضع الفريق وسيط الرواتب الحقيقية لهذا الدور ومستوى الخبرة، لذا تشترك إعلانات كثيرة في هذا الرقم.")}</span></p>
         ) : <p className="mt-0.5 text-sm text-ink-2">{t("Not stated in the posting", "غير مذكور في الإعلان")}</p>}
       </div>
       {isWebLink(j.url) ? (

@@ -54,8 +54,10 @@ The pairing network draws edges with lift ≥ 1.5 and together ≥ 1% of *n*.
 ## Salaries
 
 * **Advertised** = the posting's own salary (`salary_kind = 'advertised'`).
-  **Benchmark** = a market figure the team attached (`'benchmark'`). Every salary
-  endpoint takes exactly one `kind`; the two are never pooled.
+  **Benchmark** = a market figure the team attached (`'benchmark'`).
+  **Team estimate** = a salary the team generated for a posting with no pay (`'team_estimate'`,
+  amount in `salary_team_estimate_usd`): the median real salary of its role family and
+  seniority. Every salary endpoint takes exactly one `kind`; the kinds are never pooled.
 * `salary_usd_annual` = midpoint of min/max × periods per year (hour 2080, day 260,
   week 52, month 12, year 1) × a **fixed approximate** USD rate
   (`clean_utils.USD_PER_UNIT`). Values outside $500–$1,000,000 are discarded as parse

@@ -7,8 +7,10 @@ The store adds no new facts. It only:
   * gives every posting a small integer key (`jid`) so skill joins are fast;
   * labels the two collection cohorts (Kaggle 2023 archive vs 2024-26 API/board
     collection) so the dashboard never mixes them silently in time comparisons;
-  * splits salaries into `advertised` (the posting's own pay) and `benchmark`
-    (a market figure the team attached) so they are never averaged together;
+  * splits salaries into `advertised` (the posting's own pay), `benchmark`
+    (a market figure the team attached) and `team_estimate` (a salary the team
+    generated for a posting with no pay, kept in `salary_team_estimate_usd`,
+    never in `salary_usd_annual`) so they are never averaged together;
   * flags placeholder employers ('Confidential', job boards) using the same
     list the pipeline uses for deduplication;
   * keeps every platform each posting was listed on (`job_listings`), so a
@@ -42,6 +44,9 @@ def build(processed: Path, out: Path, stats_file: Path | None, synthetic: bool) 
     csv = lambda name: str(processed / name).replace("'", "''")  # noqa: E731
 
     con.execute(f"CREATE TEMP TABLE raw_jobs AS SELECT * FROM read_csv('{csv('jobs_clean.csv')}', header=true, sample_size=-1)")
+    # processed folders built before team estimates existed have no such column
+    if "salary_team_estimate_usd" not in con.execute("SELECT * FROM raw_jobs LIMIT 0").df().columns:
+        con.execute("ALTER TABLE raw_jobs ADD COLUMN salary_team_estimate_usd DOUBLE")
     # placeholder employer keys, normalized exactly like the pipeline's match_key()
     companies = con.execute("SELECT DISTINCT company FROM raw_jobs WHERE company IS NOT NULL").df()["company"]
     placeholder = companies[cu.match_key(companies).isin(PLACEHOLDER_COMPANIES)]
@@ -53,7 +58,8 @@ def build(processed: Path, out: Path, stats_file: Path | None, synthetic: bool) 
         CREATE TABLE jobs AS
         SELECT
             CAST(row_number() OVER (ORDER BY job_id) AS INTEGER) AS jid,
-            j.* EXCLUDE (salary_is_estimate),
+            j.* EXCLUDE (salary_is_estimate, salary_team_estimate_usd),
+            CASE WHEN salary_min IS NULL THEN CAST(salary_team_estimate_usd AS DOUBLE) END AS salary_team_estimate_usd,
             {COHORT_SQL} AS cohort,
             CAST(date_trunc('month', posted_date) AS DATE) AS posted_month,
             CASE
@@ -61,6 +67,7 @@ def build(processed: Path, out: Path, stats_file: Path | None, synthetic: bool) 
                 WHEN salary_usd_annual IS NOT NULL THEN 'advertised'
                 WHEN salary_min IS NOT NULL AND salary_is_estimate THEN 'benchmark_unusable'
                 WHEN salary_min IS NOT NULL THEN 'advertised_unusable'
+                WHEN salary_team_estimate_usd IS NOT NULL THEN 'team_estimate'
                 ELSE 'none'
             END AS salary_kind,
             (pc.company IS NOT NULL) AS company_is_placeholder

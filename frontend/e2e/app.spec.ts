@@ -561,3 +561,17 @@ test("the market page names the Compass correctly", async ({ page }) => {
   await page.goto("/market");
   await expect(page.getByRole("link", { name: "Open your compass" })).toHaveAttribute("href", /\/compass/);
 });
+
+test("team estimates are a separate, labelled salary view", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/salary");
+  await page.getByRole("radio", { name: "Team estimates" }).click();
+  await expect(page).toHaveURL(/kind=team_estimate/);
+  await expect(page.getByText("You are viewing salaries the team generated, not job-posting salaries")).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Half the team estimates are above/ })).toBeVisible();
+  await expect(page.getByText("Team-estimated salary by role")).toBeVisible();
+  await page.getByRole("radio", { name: "Advertised pay" }).click();
+  await expect(page.getByText("You are viewing salaries the team generated")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: /Half advertise more than/ })).toBeVisible();
+  expect(errors).toEqual([]);
+});

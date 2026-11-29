@@ -95,7 +95,8 @@ most paired skills with lift, top employers, advertised pay with vs without the 
 an association-not-causation note), monthly share within 2023.
 
 ### Salary lab
-Advertised vs benchmark switch (benchmark view carries a warning banner); period filter
+Advertised / benchmark / team-estimate switch (the benchmark and team-estimate views each carry a
+warning banner; job cards and the posting detail label team estimates too); period filter
 (year / month / hour as stated); coverage KPIs; boxplots (P10–P90 whiskers, n labels,
 dashed = low confidence, groups < 10 hidden and counted) by role, country, seniority,
 employment type, work mode, market, top skills, employer or source; distribution;
