@@ -126,9 +126,9 @@
     "semantic_hash": ""
   },
   "api/main.py": {
-    "mtime": 1795977658.1411586,
-    "seen": 1795977745.8375278,
-    "ast_hash": "f72750cf8c09326ed6aadef0cd3c02a4",
+    "mtime": 1795979097.9797993,
+    "seen": 1795979617.058503,
+    "ast_hash": "5b2a2fe0ea1a8b00aa7c8289dec14df9",
     "semantic_hash": ""
   },
   "api/queries/__init__.py": {
@@ -150,9 +150,9 @@
     "semantic_hash": ""
   },
   "api/queries/market.py": {
-    "mtime": 1794673570.7908547,
-    "seen": 1794673583.283174,
-    "ast_hash": "35e7d50574bd8ec1c6dcfc914cea9360",
+    "mtime": 1795979100.4399948,
+    "seen": 1795979617.058503,
+    "ast_hash": "ab8b28effd98b9876db6197f7db3fde7",
     "semantic_hash": ""
   },
   "api/queries/quality.py": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "frontend/e2e/app.spec.ts": {
-    "mtime": 1794673570.9083915,
-    "seen": 1794673583.283174,
-    "ast_hash": "6da9357aced55b9b7c79e7d2dba9a6e8",
+    "mtime": 1795979470.0218146,
+    "seen": 1795979617.058503,
+    "ast_hash": "a989f280e00fd3fe8ae0e26b804305ff",
     "semantic_hash": ""
   },
   "frontend/e2e/mobile.spec.ts": {
@@ -246,9 +246,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/JobDetail.tsx": {
-    "mtime": 1794673570.9299119,
-    "seen": 1794673583.283174,
-    "ast_hash": "6a20196c696f73f8965861da98c184e1",
+    "mtime": 1795979244.6826813,
+    "seen": 1795979617.058503,
+    "ast_hash": "43d2562a0412f30cab6e5eb7db659e18",
     "semantic_hash": ""
   },
   "frontend/src/components/Kpi.tsx": {
@@ -264,9 +264,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/Shell.tsx": {
-    "mtime": 1794673570.9354677,
-    "seen": 1794673583.283174,
-    "ast_hash": "2b0d58866394accb2f065b2c23f00c10",
+    "mtime": 1795979329.4788308,
+    "seen": 1795979617.058503,
+    "ast_hash": "6f8f1f94765afd73b759d44aac42a180",
     "semantic_hash": ""
   },
   "frontend/src/components/SkillPicker.tsx": {
@@ -282,9 +282,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/ui.tsx": {
-    "mtime": 1794673570.939345,
-    "seen": 1794673583.283174,
-    "ast_hash": "12cb22929d8a97294a8ac82dd3721654",
+    "mtime": 1795979308.6721568,
+    "seen": 1795979617.058503,
+    "ast_hash": "e6040b1b713750085df5c7f740d7b391",
     "semantic_hash": ""
   },
   "frontend/src/lib/api.ts": {
@@ -348,9 +348,9 @@
     "semantic_hash": ""
   },
   "frontend/src/main.tsx": {
-    "mtime": 1794673570.961318,
-    "seen": 1794673583.283174,
-    "ast_hash": "864d4268bb698b6b91274debce144de1",
+    "mtime": 1795979329.4765847,
+    "seen": 1795979617.058503,
+    "ast_hash": "7220b417a75ca070d42e406c2fc28714",
     "semantic_hash": ""
   },
   "frontend/src/pages/Builder.tsx": {
@@ -372,9 +372,9 @@
     "semantic_hash": ""
   },
   "frontend/src/pages/Explorer.tsx": {
-    "mtime": 1794673570.9679167,
-    "seen": 1794673583.283174,
-    "ast_hash": "0a552bf171f5fcef93196daec1e2533d",
+    "mtime": 1795979244.684208,
+    "seen": 1795979617.058503,
+    "ast_hash": "b346481d6859fcd7033a81eaa6af1490",
     "semantic_hash": ""
   },
   "frontend/src/pages/Geography.tsx": {
@@ -480,9 +480,9 @@
     "semantic_hash": ""
   },
   "tests/test_api.py": {
-    "mtime": 1795977679.6099365,
-    "seen": 1795977745.8375278,
-    "ast_hash": "6861c1527bd664b539a76a2e64f97134",
+    "mtime": 1795979063.359313,
+    "seen": 1795979617.058503,
+    "ast_hash": "c444e350ccd5669892f4f1a03a55c04f",
     "semantic_hash": ""
   },
   "tests/test_integrity_real.py": {
@@ -570,9 +570,9 @@
     "semantic_hash": ""
   },
   "docs/DASHBOARD_FEATURES.md": {
-    "mtime": 1794673570.877124,
-    "seen": 1794673583.283174,
-    "ast_hash": "955a7074a8b389954557dd73d1eb6651",
+    "mtime": 1795979606.578049,
+    "seen": 1795979617.058503,
+    "ast_hash": "3a5344b3cc267c668236ee3f18c044be",
     "semantic_hash": ""
   },
   "docs/DATA_CATALOG.md": {
@@ -1107,6 +1107,42 @@
     "mtime": 1795976480.0070179,
     "seen": 1795976594.0708625,
     "ast_hash": "f011ca171aa3f004e210c11a51762126",
+    "semantic_hash": ""
+  },
+  "frontend/e2e/saved.spec.ts": {
+    "mtime": 1795979555.5538673,
+    "seen": 1795979617.058503,
+    "ast_hash": "fced3e09148b4fd1abc403c3f18bc86f",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/JobList.tsx": {
+    "mtime": 1795979190.8696978,
+    "seen": 1795979617.058503,
+    "ast_hash": "0f69616734122ab5511602edc1d1ab86",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/SaveJob.tsx": {
+    "mtime": 1795979225.3354204,
+    "seen": 1795979617.058503,
+    "ast_hash": "717eedfefd7a562efa9d74b9e8311fdd",
+    "semantic_hash": ""
+  },
+  "frontend/src/lib/saved.test.ts": {
+    "mtime": 1795979170.224137,
+    "seen": 1795979617.058503,
+    "ast_hash": "4a47ecc8e8e15fd41499c5a97a12f3c1",
+    "semantic_hash": ""
+  },
+  "frontend/src/lib/saved.ts": {
+    "mtime": 1795979167.808602,
+    "seen": 1795979617.058503,
+    "ast_hash": "f3a7ef6a9f909da8531448e9f2c78b27",
+    "semantic_hash": ""
+  },
+  "frontend/src/pages/Saved.tsx": {
+    "mtime": 1795979347.1088476,
+    "seen": 1795979617.058503,
+    "ast_hash": "7a3f2f30f71fcc38dc9d4e6e869e422f",
     "semantic_hash": ""
   }
 }
