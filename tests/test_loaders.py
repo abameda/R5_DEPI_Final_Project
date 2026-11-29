@@ -77,12 +77,15 @@ def test_team_file_maps_every_source_to_staging_rows(team_file):
     assert df.loc[0, "source_platform"] == "LinkedIn"
 
 
-def test_team_generated_salaries_are_not_loaded(team_file):
+def test_team_generated_salaries_stay_out_of_the_salary_fields(team_file):
     df = loaders.load_team_cleaned(team_file)
     assert pd.isna(df.loc[0, "salary_min"]) and pd.isna(df.loc[0, "salary_text"])
     # a salary from the source row itself is kept
     assert df.loc[1, "salary_min"] == 90000 and df.loc[1, "salary_period"] == "year"
     assert df.loc[3, "salary_text"] == "$120k - $140k" and not df.loc[3, "salary_is_estimate"]
+    # the generated amount is kept apart, only for rows the team marked estimated_synthetic
+    assert df.loc[0, "salary_team_estimate_usd"] == 150950
+    assert df["salary_team_estimate_usd"].notna().sum() == 1
 
 
 def test_team_country_replaces_the_search_location(team_file):

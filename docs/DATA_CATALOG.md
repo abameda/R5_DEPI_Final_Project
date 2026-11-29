@@ -10,7 +10,8 @@ Input: the team's cleaned and audited dataset `data/raw/jobs_cleaned_audited.csv
 (775,155 rows = every row of the seven original files below, each with its untouched source
 row in `source_row_json` and the team's cleaned title, company and country), plus our own API
 collection in `data/raw/fresh/`. `src/loaders.py` rebuilds each original row and maps it with
-that source's own rules. The team's generated salaries (`estimated_synthetic`) are not used.
+that source's own rules. The team's generated salaries (`estimated_synthetic`) never enter the
+salary fields; they are kept apart in `salary_team_estimate_usd` and shown only as labelled team estimates.
 
 Built from the team file on 2026-11-29, the result matches the previous build from the
 separate raw files: 591,143 vs 591,142 unique postings, every field of every matching
@@ -70,7 +71,8 @@ approximations except where marked exact).
 | `skills_enriched` | bool | 0% | 2 | True = at least one skill was added by the team (48,593 postings) |
 | `salary_min/max/currency/period` | mixed | 91.8% | — | As parsed from the source |
 | `salary_usd_annual` | float | 91.8% | — | Midpoint × periods/year × fixed USD rate; kept only in $500–$1M |
-| `salary_is_estimate` (CSV) → `salary_kind` (store) | — | 0% | 5 | `advertised`, `benchmark`, `advertised_unusable`, `benchmark_unusable`, `none` |
+| `salary_team_estimate_usd` | float | — | — | Annual USD the team generated for a posting with no pay: the median real salary of its role family and seniority (so values repeat). Set on 539,970 postings |
+| `salary_is_estimate` (CSV) → `salary_kind` (store) | — | 0% | 6 | `advertised`, `benchmark`, `team_estimate`, `advertised_unusable`, `benchmark_unusable`, `none` |
 | `posted_date`, `posted_year`, `posted_month` | date/int | 0.6% | — | Posting date; 3,723 undated |
 | `source_dataset` | text | 0% | 8 | Which raw file |
 | `source_platform` | text | 0% | ~7k | Board/API inside the file (LinkedIn, BeBee, jooble…) |
@@ -142,7 +144,7 @@ jobs (1) ──< job_skills (n) >── (1) skills
 | Geography | 159 countries; United States 29%, India 7%, UK 6%; Arab League 15,646 postings (2.7%) in 19 countries; 5,620 remote/unknown |
 | Time | 2023 archive: every month Jan–Dec 2023 (35k–61k postings/month). 2024–26 collection: 11,632 in Oct 2026, 1,537 in Sep 2026, < 400 in every earlier month |
 | Roles | Data Engineering 30%, Data Analysis & BI 29%, Data Science & AI 28% — inherited from the data-jobs scope of the Kaggle archive |
-| Salary | Advertised 33,586 (5.7%), benchmark 14,891 (2.5%), 18 currencies, mostly USD |
+| Salary | Advertised 33,586 (5.7%), benchmark 14,891 (2.5%), 18 currencies, mostly USD; team-generated estimate 539,970 (91.3%) |
 | Skills | 87.3% of postings list ≥ 1 skill |
 | Language | 99.9% English; 455 Arabic or mixed postings |
 
@@ -159,6 +161,7 @@ within-2023 monthly trends; snapshot comparison of the two cohorts.
 |---|---|---|
 | Kaggle `job_country` in the merged file | It is the **search** location ("Sudan" for 21,141 rows, mostly US jobs) | Ignored by the pipeline; country rebuilt from the location. Evidence on the methodology page |
 | Benchmark salaries | Market figures for a title + country, not the posting's pay | Separate "benchmark" view only; never in advertised statistics |
+| Team-generated salaries (`estimated_synthetic`) | One median per role family × seniority copied to every posting without pay; not from any posting or survey | Own column and a separate "Team estimates" view with a warning; never in advertised or benchmark statistics |
 | 2023 vs 2026 differences as trends | Different sources, scope and method | Shown only as side-by-side snapshots; no growth rates or forecasts |
 | Team-added skills as posting requirements | Inferred after collection | Hatched in charts; excluded with the "Written in posting" switch |
 | Company counts as company size / hiring | The sample is not a census | Labelled "postings in this sample"; job boards flagged |

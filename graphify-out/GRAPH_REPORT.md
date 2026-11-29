@@ -1,25 +1,25 @@
 # Graph Report - Business Inteligance  (2026-11-29)
 
 ## Corpus Check
-- 128 files · ~181,068 words
+- 128 files · ~182,501 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 3, .ico 2, .css 1)
 
 ## Summary
-- 1342 nodes · 3605 edges · 81 communities (69 shown, 11 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 83 edges (avg confidence: 0.91)
+- 1346 nodes · 3594 edges · 82 communities (69 shown, 11 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 76 edges (avg confidence: 0.9)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8a4fa283`
+- Built from commit: `1bb90aef`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- i18n.ts
+- Skills.tsx
 - pipeline.py
 - test_clean_utils.py
-- t
+- tv
 - Data Quality Report
 - clean_utils.py
 - get
@@ -27,25 +27,25 @@
 - Review Focus
 - load
 - export_for_viewing.py
-- Salary.tsx
-- Skills.tsx
+- Geography.tsx
+- fmtInt
 - loaders.py
 - Compass journey: design
 - Components
 - test_loaders.py
 - main.py
-- fmtInt
-- hooks.ts
+- t
+- Shell.tsx
 - package.json
 - compilerOptions
-- Store
+- echarts.ts
 - test_integrity_real.py
 - dependencies
 - devDependencies
 - vercel.json
 - Modules
 - Data limitations and integrity
-- ui.tsx
+- Employers.tsx
 - Product
 - Data catalog
 - Metric definitions
@@ -53,60 +53,60 @@
 - Design system
 - roadmap.py
 - Filters
-- Compass.tsx
+- profile.ts
 - Deployment
 - Testing and results
-- README.md
 - app.spec.ts
 - builder_csv
 - Bosla logo — usage guide
 - Architecture
 - scripts
-- share
+- compare.py
 - Feature coverage
 - Roadmap page: design
 - Compare.tsx
-- Roadmap.tsx
+- api.ts
 - frontend.md
 - AGENTS.md
 - CLAUDE.md
-- make_demo_data.py
+- format.ts
 - saved.ts
-- Employers.tsx
+- types.ts
 - market.py
 - Review Focus
-- vite.config.ts
-- tv
+- Store
+- main.tsx
 - Fresh data sources
-- compare_view
-- Series
+- Competitors and next features
+- labels.py
 - map_merged_45k
 - TeamSource
-- load_team_cleaned
+- filters.ts
 - CompassDial.tsx
 - builder.py
+- Boundary
 - meta
-- BaseModel
 - unhandled
-- Geography.tsx
-- salary_to_usd_annual
-- tokens.test.ts
-- fixture
-- Kind
-- Query
+- hooks.ts
+- vite.config.ts
+- vitest
+- .cte
+- TopBar
+- BaseModel
 - @playwright/test
+- Query
 - parametrize
 
 ## God Nodes (most connected - your core abstractions)
 1. `t()` - 161 edges
-2. `tv()` - 73 edges
-3. `fmtInt()` - 73 edges
-4. `fmtPct()` - 65 edges
-5. `get()` - 64 edges
+2. `fmtInt()` - 73 edges
+3. `tv()` - 73 edges
+4. `get()` - 65 edges
+5. `fmtPct()` - 65 edges
 6. `useApi()` - 51 edges
 7. `useFilters()` - 47 edges
-8. `Store` - 44 edges
-9. `Filters` - 42 edges
+8. `Filters` - 38 edges
+9. `Store` - 38 edges
 10. `useProfile()` - 36 edges
 
 ## Surprising Connections (you probably didn't know these)
@@ -124,35 +124,35 @@
 ## Import Cycles
 - None detected.
 
-## Communities (81 total, 11 thin omitted)
+## Communities (82 total, 11 thin omitted)
 
-### Community 0 - "i18n.ts"
-Cohesion: 0.15
-Nodes (13): CoverageItem, CoverageStrip(), growOf(), Kpi(), SkillPicker(), COUNTRY_CODES, countryCode(), Lang (+5 more)
+### Community 0 - "Skills.tsx"
+Cohesion: 0.21
+Nodes (18): SkillList(), KeyPoints(), Lattice(), Segmented(), fmtPct(), useParam(), isRtl(), useAdvanced() (+10 more)
 
 ### Community 1 - "pipeline.py"
-Cohesion: 0.14
-Nodes (25): deduplicate(), listings_table(), load_all(), main(), make_job_id(), parse_dates(), DataFrame, Path (+17 more)
+Cohesion: 0.08
+Nodes (42): generate(), DataFrame, Path, Generate a SMALL, SYNTHETIC dataset with the same schema as the pipeline…, write(), build(), main(), Path (+34 more)
 
 ### Community 2 - "test_clean_utils.py"
 Cohesion: 0.09
 Nodes (7): parametrize, Unit tests for the cleaning rules (NFR-24: >= 15 tests). Run from the project…, test_categorize_role(), test_detect_language(), test_parse_salary(), test_platform_family(), test_remove_pii_removes_emails_and_phones()
 
-### Community 3 - "t"
-Cohesion: 0.12
-Nodes (37): About(), AlsoPostedOn(), Description(), Facts(), JobDetail(), JobPanel(), noCountry(), noEmployer() (+29 more)
+### Community 3 - "tv"
+Cohesion: 0.14
+Nodes (23): About(), JobDetail(), noCountry(), noEmployer(), JobRow(), Shell(), Callout(), DataTable() (+15 more)
 
 ### Community 4 - "Data Quality Report"
 Cohesion: 0.17
 Nodes (11): Data Quality Report, Known limitations, Language, Market type, Missing values in key fields (% of clean rows), Per source, Posting year, Record counts per pipeline stage (+3 more)
 
 ### Community 5 - "clean_utils.py"
-Cohesion: 0.12
-Nodes (20): Regenerate `KAGGLE_SKILL_TYPES` in src/skill_taxonomy.py. The Kaggle 'data jobs…, clean_title(), detect_language(), normalize_series(), normalize_text(), parse_salary(), parse_skill_list(), platform_family() (+12 more)
+Cohesion: 0.07
+Nodes (39): Regenerate `KAGGLE_SKILL_TYPES` in src/skill_taxonomy.py. The Kaggle 'data jobs…, assign_market_type(), categorize_role(), clean_title(), _contains(), country_from_location(), detect_language(), infer_seniority() (+31 more)
 
 ### Community 6 - "get"
 Cohesion: 0.06
-Nodes (45): fixture, parametrize, _coverage(), demo(), get(), API contract + analytics tests on the SYNTHETIC demo store. Every metric is…, skill_share(), test_breakdowns_sum_to_population() (+37 more)
+Nodes (44): parametrize, _coverage(), get(), API contract + analytics tests on the SYNTHETIC demo store. Every metric is…, skill_share(), test_breakdowns_sum_to_population(), test_builder_rejects_invalid_combinations(), test_builder_share_with_split_uses_group_denominators() (+36 more)
 
 ### Community 7 - "Job Market Intelligence & Skills Analytics — DEPI R5 Final Project"
 Cohesion: 0.20
@@ -166,17 +166,17 @@ Nodes (15): Compass Journey Implementation Plan, Global Constraints, Out of scop
 Cohesion: 0.40
 Nodes (4): load(), DataFrame, Path, Quick peek at every raw file: row count, and per column the dtype, null %,…
 
-### Community 11 - "Salary.tsx"
-Cohesion: 0.14
-Nodes (33): ADDED(), BarDatum, CohortMonths(), Handle, HBar(), Histogram(), LineSeries, MonthLines() (+25 more)
+### Community 11 - "Geography.tsx"
+Cohesion: 0.08
+Nodes (51): ChartHandle, ADDED(), BarDatum, CohortMonths(), Handle, HBar(), Histogram(), LineSeries (+43 more)
 
-### Community 12 - "Skills.tsx"
-Cohesion: 0.22
-Nodes (25): AsyncFacet(), FilterBar(), Population(), useApi(), useFilters(), useLabels(), useMeta(), useParam() (+17 more)
+### Community 12 - "fmtInt"
+Cohesion: 0.14
+Nodes (41): Match(), PayLands(), JobSearch(), useApi(), drillHref(), filterParams(), fmtInt(), useFilters() (+33 more)
 
 ### Community 13 - "loaders.py"
-Cohesion: 0.15
-Nodes (24): _api_board_file(), _finish(), _literal(), load_fresh(), map_arab_jobs(), map_cybersecurity(), map_international(), map_jooble_careerjet() (+16 more)
+Cohesion: 0.16
+Nodes (22): _api_board_file(), _finish(), _literal(), load_fresh(), map_arab_jobs(), map_cybersecurity(), map_international(), map_jooble_careerjet() (+14 more)
 
 ### Community 14 - "Compass journey: design"
 Cohesion: 0.20
@@ -194,25 +194,25 @@ Nodes (5): fixture, Offline tests for loading the team's cleaned dataset (tiny f
 Cohesion: 0.17
 Nodes (40): get_store(), breakdown(), builder_options(), cached(), career_gap(), career_roadmap(), companies(), company_profile() (+32 more)
 
-### Community 18 - "fmtInt"
-Cohesion: 0.23
-Nodes (20): Lattice(), drillHref(), fmtInt(), fmtPct(), fmtPp(), getLang(), isRtl(), Matrix (+12 more)
+### Community 18 - "t"
+Cohesion: 0.10
+Nodes (36): ActiveChips(), AsyncFacet(), Facet(), facetLabel(), facets(), FilterBar(), groupBy(), more() (+28 more)
 
-### Community 19 - "hooks.ts"
-Cohesion: 0.06
-Nodes (47): ActiveChips(), Facet(), facetLabel(), facets(), groupBy(), more(), Option, OptionRow() (+39 more)
+### Community 19 - "Shell.tsx"
+Cohesion: 0.18
+Nodes (14): barState(), Brand(), LinkTo, ModeSwitch(), nav(), NavItem, NavMenu(), NO_FILTERS (+6 more)
 
 ### Community 20 - "package.json"
 Cohesion: 0.11
-Nodes (18): name, private, type, version, echarts, @fontsource-variable/geist, @fontsource-variable/readex-pro, react-dom (+10 more)
+Nodes (18): name, private, type, version, cmdk, echarts, @fontsource-variable/geist, @fontsource-variable/readex-pro (+10 more)
 
 ### Community 21 - "compilerOptions"
 Cohesion: 0.12
 Nodes (16): compilerOptions, isolatedModules, jsx, lib, module, moduleResolution, noEmit, noFallthroughCasesInSwitch (+8 more)
 
-### Community 22 - "Store"
-Cohesion: 0.09
-Nodes (19): Any, Path, Read-only access to the DuckDB analytical store + a small result cache. The…, Used by tests to point the API at a different store., Allowed values of every low-cardinality filter (validated on input)., Thread-safe LRU keyed by (endpoint, normalized parameters)., reset_store(), ResultCache (+11 more)
+### Community 22 - "echarts.ts"
+Cohesion: 0.17
+Nodes (13): Chart(), Handler, each(), flipBox(), mirror(), Opt, readTokens(), SIDE (+5 more)
 
 ### Community 23 - "test_integrity_real.py"
 Cohesion: 0.22
@@ -238,9 +238,9 @@ Nodes (16): Compare markets, Dashboard features and navigation, Data & methodolo
 Cohesion: 0.13
 Nodes (15): Data limitations and integrity, Employers, Fresh API collection, Geographic imbalance, It is a sample of postings, not the labour market, Job boards ("Where to search", "Also posted on"), Missing fields, One source dominates (+7 more)
 
-### Community 29 - "ui.tsx"
-Cohesion: 0.06
-Nodes (30): Boundary, RouteErrorBoundary(), Shell(), Advanced(), csvCell(), DataTable(), ErrorState(), Pill() (+22 more)
+### Community 29 - "Employers.tsx"
+Cohesion: 0.10
+Nodes (38): CoverageItem, CoverageStrip(), growOf(), JobPanel(), PERIODS, withPanel, JobList(), Kpi() (+30 more)
 
 ### Community 30 - "Product"
 Cohesion: 0.15
@@ -263,16 +263,16 @@ Cohesion: 0.17
 Nodes (11): Accessibility, Charts, Colour, Components, Data colours (qamariyya stained glass), Design system, Direction, Interaction patterns (+3 more)
 
 ### Community 35 - "roadmap.py"
-Cohesion: 0.15
-Nodes (23): 95% Wilson score interval for a proportion k/n., Lower bound of the 95% Wilson score interval for a proportion k/n. Used to rank…, wilson_interval(), wilson_lower(), assign_stages(), career_roadmap(), excluded(), market_premium() (+15 more)
+Cohesion: 0.17
+Nodes (21): Lower bound of the 95% Wilson score interval for a proportion k/n. Used to rank…, wilson_lower(), assign_stages(), career_roadmap(), excluded(), market_premium(), Role roadmaps: a role's requested skills ordered into Foundations -> Core ->…, Split ranked skill rows (`skill`, `share`, `wilson_lower`) into disjoint… (+13 more)
 
 ### Community 36 - "Filters"
-Cohesion: 0.10
-Nodes (26): Filters, BaseModel, Extra condition on job_skills rows for skill metrics., `WITH f AS (filtered jobs)` prefix used by most queries., Only the filters that differ from the defaults (for display/provenance)., Copy with some filters reset, e.g. to compute a chart's own breakdown., SQL condition over the `jobs` table (aliased) + its parameters., by_dimension() (+18 more)
-
-### Community 37 - "Compass.tsx"
 Cohesion: 0.12
-Nodes (39): Match(), PayLands(), InfoTip(), Filters, LOCATION_KEYS, matchFilters(), MatchScope, placeName() (+31 more)
+Nodes (27): Filters, BaseModel, Extra condition on job_skills rows for skill metrics., Only the filters that differ from the defaults (for display/provenance)., Copy with some filters reset, e.g. to compute a chart's own breakdown., share(), by_dimension(), career_gap() (+19 more)
+
+### Community 37 - "profile.ts"
+Cohesion: 0.22
+Nodes (12): broaderWhere(), EMPTY, isWhere(), listeners, Profile, read(), readProfile(), snapshot (+4 more)
 
 ### Community 38 - "Deployment"
 Cohesion: 0.20
@@ -282,13 +282,9 @@ Nodes (9): Configuration, Deployment, Development mode (hot reload), Hosted opti
 Cohesion: 0.20
 Nodes (10): Analytics integrity (KPI S1), API (real store, `python scripts/benchmark_api.py --runs 5`), End-to-end scenarios, Independent reviews, Not covered, Performance, Pipeline, Summary (+2 more)
 
-### Community 40 - "README.md"
-Cohesion: 0.21
-Nodes (5): Competitors and next features, Proposed next features (need approval), Shipped in this round, The data gap to fix before anything else, What job seekers in Egypt and the Gulf use today
-
 ### Community 42 - "builder_csv"
-Cohesion: 0.29
-Nodes (8): builder_csv(), builder_run(), _cell(), Neutralize spreadsheet formulas: employer names such as '+OneX' or '@Orchard'., to_csv(), BuilderRequest, post, test_builder_csv_neutralizes_formulas()
+Cohesion: 0.18
+Nodes (12): builder_csv(), builder_run(), compare_view(), CompareRequest, _cell(), Neutralize spreadsheet formulas: employer names such as '+OneX' or '@Orchard'., to_csv(), BaseModel (+4 more)
 
 ### Community 43 - "Bosla logo — usage guide"
 Cohesion: 0.25
@@ -302,9 +298,9 @@ Nodes (7): Architecture, Backend layout, Decisions, Flow, Front-end layout, Perf
 Cohesion: 0.29
 Nodes (7): scripts, build, dev, e2e, preview, test, typecheck
 
-### Community 46 - "share"
-Cohesion: 0.17
-Nodes (18): Human-readable labels, thresholds and small statistics helpers shared by the…, salary_confidence(), share(), compare(), _main_cohort(), Market Comparison Studio: two filter sets side by side. Every number is…, _segment(), quality() (+10 more)
+### Community 46 - "compare.py"
+Cohesion: 0.22
+Nodes (15): compare(), _main_cohort(), Market Comparison Studio: two filter sets side by side. Every number is…, _segment(), coverage(), histogram(), _period_clause(), Filters (+7 more)
 
 ### Community 47 - "Feature coverage"
 Cohesion: 0.33
@@ -315,24 +311,24 @@ Cohesion: 0.15
 Nodes (12): Anti-goals (a failure even if it works), API, Exclude list, Goals, Left to the builder, Non-goals, Roadmap page: design, roadmap.sh links (+4 more)
 
 ### Community 49 - "Compare.tsx"
-Cohesion: 0.11
-Nodes (21): PageHeader(), Segmented(), usePost(), filterBody(), Builder(), METRIC_AR, Options, Result (+13 more)
+Cohesion: 0.15
+Nodes (14): filterBody(), Compare, Compare(), currentSegment(), EDIT_DIMS, groupWords(), MetricRow, PRESETS (+6 more)
 
-### Community 50 - "Roadmap.tsx"
-Cohesion: 0.14
-Nodes (14): EMPTY_FILTERS, FilterKey, LIST_KEYS, SCALAR_KEYS, ScalarKey, base, MAP, roadmapLinks() (+6 more)
+### Community 50 - "api.ts"
+Cohesion: 0.36
+Nodes (7): ApiError, apiGet(), apiPost(), buildQuery(), handle(), Params, usePost()
 
-### Community 55 - "make_demo_data.py"
-Cohesion: 0.18
-Nodes (11): generate(), DataFrame, Path, Generate a SMALL, SYNTHETIC dataset with the same schema as the pipeline…, write(), build(), main(), Path (+3 more)
+### Community 55 - "format.ts"
+Cohesion: 0.26
+Nodes (13): AlsoPostedOn(), Facts(), period(), Salary(), advertRel(), fmtMonth(), fmts(), fmtUsdFull() (+5 more)
 
 ### Community 56 - "saved.ts"
-Cohesion: 0.18
-Nodes (14): SaveToggle(), MenuLink(), SavedLink(), listeners, MAX_SAVED, read(), readSaved(), SavedJob (+6 more)
+Cohesion: 0.21
+Nodes (11): MenuLink(), SavedLink(), listeners, MAX_SAVED, read(), readSaved(), SavedJob, snapshot (+3 more)
 
-### Community 57 - "Employers.tsx"
+### Community 57 - "types.ts"
 Cohesion: 0.08
-Nodes (35): IconButton(), Panel(), Select(), CategoryRow, CoLink, Cooc, Count, GapSkill (+27 more)
+Nodes (30): CategoryRow, CoLink, Cooc, Count, CountryRow, GapSkill, Geo, Insight (+22 more)
 
 ### Community 58 - "market.py"
 Cohesion: 0.24
@@ -342,41 +338,41 @@ Nodes (19): _attach_skills(), breakdown(), breakdowns(), companies(), company_pr
 Cohesion: 0.29
 Nodes (6): Global Constraints, Review Focus, Roadmap Page Implementation Plan, Task 1: Pure roadmap helpers, Task 2: Roadmap query and endpoint, Task 3: Roadmap page
 
-### Community 60 - "vite.config.ts"
-Cohesion: 0.40
-Nodes (3): @tailwindcss/vite, vite, @vitejs/plugin-react
+### Community 60 - "Store"
+Cohesion: 0.09
+Nodes (19): Any, Path, Read-only access to the DuckDB analytical store + a small result cache. The…, Used by tests to point the API at a different store., Allowed values of every low-cardinality filter (validated on input)., Thread-safe LRU keyed by (endpoint, normalized parameters)., reset_store(), ResultCache (+11 more)
 
-### Community 61 - "tv"
-Cohesion: 0.12
-Nodes (21): Callout(), ChartPanel(), Guard(), list(), WhereToSearch(), tv(), Insight, Insights (+13 more)
+### Community 61 - "main.tsx"
+Cohesion: 0.10
+Nodes (19): RouteErrorBoundary(), Builder, Compass, Employers, Explorer, fontReady, Geography, Home (+11 more)
 
 ### Community 62 - "Fresh data sources"
 Cohesion: 0.40
 Nodes (5): Checked and not used, Fresh data sources, Off by default, Rules for the dashboard, Sources used by default (no key)
 
-### Community 63 - "compare_view"
-Cohesion: 0.50
-Nodes (4): compare_view(), CompareRequest, BaseModel, Body
+### Community 63 - "Competitors and next features"
+Cohesion: 0.40
+Nodes (5): Competitors and next features, Proposed next features (need approval), Shipped in this round, The data gap to fix before anything else, What job seekers in Egypt and the Gulf use today
 
-### Community 64 - "Series"
-Cohesion: 0.13
-Nodes (20): assign_market_type(), categorize_role(), _contains(), country_from_location(), infer_seniority(), infer_work_mode(), is_worldwide(), Series (+12 more)
+### Community 64 - "labels.py"
+Cohesion: 0.22
+Nodes (7): Human-readable labels, thresholds and small statistics helpers shared by the…, 95% Wilson score interval for a proportion k/n., salary_confidence(), wilson_interval(), Store, quality(), Data Quality & Methodology Center: everything is computed from the store…
 
 ### Community 65 - "map_merged_45k"
-Cohesion: 0.29
-Nodes (7): map_merged_45k(), _merged_observed_skills(), _merged_salary_is_estimate(), Series, Original skills of the merged file. The team appended the skills they added at…, The team's merged Excel file (45.6k rows) = two different origins: * File 1…, test_merged_observed_skills_uses_added_count_suffix()
+Cohesion: 0.18
+Nodes (12): load_team_cleaned(), map_merged_45k(), _merged_observed_skills(), _merged_salary_is_estimate(), _num(), Path, Series, Original skills of the merged file. The team appended the skills they added at… (+4 more)
 
 ### Community 66 - "TeamSource"
 Cohesion: 0.67
 Nodes (3): NamedTuple, How one source of the team file maps to staging rows: the mapping function and…, TeamSource
 
-### Community 67 - "load_team_cleaned"
-Cohesion: 0.67
-Nodes (3): load_team_cleaned(), Path, The team's audited dataset -> staging rows of all seven sources.
+### Community 67 - "filters.ts"
+Cohesion: 0.17
+Nodes (13): EMPTY_FILTERS, FilterKey, Filters, isFilterKey(), LIST_KEYS, ListKey, parseFilters(), SCALAR_KEYS (+5 more)
 
 ### Community 68 - "CompassDial.tsx"
-Cohesion: 0.50
-Nodes (6): at(), CompassDial(), dialAngle(), useCountUp(), usePrefersReducedMotion(), Counts()
+Cohesion: 0.62
+Nodes (5): at(), CompassDial(), dialAngle(), useCountUp(), usePrefersReducedMotion()
 
 ### Community 69 - "builder.py"
 Cohesion: 0.23
@@ -386,41 +382,45 @@ Nodes (14): BuilderRequest, insights(), _metric_sql(), _pct(), BaseModel, Intera
 Cohesion: 0.32
 Nodes (8): cache_headers(), raw_rate_limit(), timing(), unhandled(), Exception, exception_handler, middleware, Request
 
-### Community 73 - "Geography.tsx"
-Cohesion: 0.13
-Nodes (20): Chart(), ChartHandle, Handler, each(), flipBox(), HUE, mirror(), Opt (+12 more)
+### Community 73 - "hooks.ts"
+Cohesion: 0.28
+Nodes (8): AR_LABELS, getTheme(), listeners, PAGE_KEYS, setTheme(), Theme, useTheme(), Meta
 
-### Community 74 - "salary_to_usd_annual"
+### Community 74 - "vite.config.ts"
+Cohesion: 0.40
+Nodes (3): @tailwindcss/vite, vite, @vitejs/plugin-react
+
+### Community 75 - "vitest"
+Cohesion: 0.21
+Nodes (7): MAP, roadmapLinks(), skillAnchor(), contrast(), css, luminance(), vitest
+
+### Community 77 - "TopBar"
 Cohesion: 0.67
-Nodes (3): DataFrame, Mid-point of min/max, annualized and converted to USD. Values outside 500 -…, salary_to_usd_annual()
-
-### Community 75 - "tokens.test.ts"
-Cohesion: 0.50
-Nodes (3): contrast(), css, luminance()
+Nodes (4): TopBar(), setLang(), useLang(), LangScope()
 
 ### Community 79 - "@playwright/test"
 Cohesion: 0.20
 Nodes (4): out, runs, routes, @playwright/test
 
 ## Knowledge Gaps
-- **345 isolated node(s):** `Global exploration`, `Overview`, `Job explorer`, `Saved jobs (`/saved`)`, `Skills intelligence` (+340 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 588 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **344 isolated node(s):** `Quick start`, `Dashboard modules`, `Documentation`, `Repository layout`, `Setup` (+339 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 587 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `t()` connect `t` to `i18n.ts`, `CompassDial.tsx`, `Compass.tsx`, `Geography.tsx`, `Salary.tsx`, `Skills.tsx`, `Compare.tsx`, `fmtInt`, `hooks.ts`, `tv`, `Roadmap.tsx`, `saved.ts`, `Employers.tsx`, `ui.tsx`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
-- **Why does `react` connect `i18n.ts` to `t`, `CompassDial.tsx`, `Compass.tsx`, `Geography.tsx`, `Skills.tsx`, `Compare.tsx`, `fmtInt`, `hooks.ts`, `package.json`, `tv`, `Roadmap.tsx`, `saved.ts`, `Employers.tsx`, `ui.tsx`?**
-  _High betweenness centrality (0.017) - this node is a cross-community bridge._
-- **Why does `clsx` connect `i18n.ts` to `t`, `Compass.tsx`, `Geography.tsx`, `Salary.tsx`, `Skills.tsx`, `Compare.tsx`, `fmtInt`, `hooks.ts`, `package.json`, `tv`, `Roadmap.tsx`, `saved.ts`, `Employers.tsx`, `ui.tsx`?**
-  _High betweenness centrality (0.011) - this node is a cross-community bridge._
+- **Why does `t()` connect `t` to `Skills.tsx`, `tv`, `filters.ts`, `Boundary`, `Geography.tsx`, `fmtInt`, `TopBar`, `Compare.tsx`, `Shell.tsx`, `main.tsx`, `format.ts`, `saved.ts`, `Employers.tsx`?**
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+- **Why does `react` connect `Employers.tsx` to `Skills.tsx`, `tv`, `CompassDial.tsx`, `profile.ts`, `hooks.ts`, `Geography.tsx`, `fmtInt`, `Compare.tsx`, `t`, `Shell.tsx`, `package.json`, `echarts.ts`, `saved.ts`, `main.tsx`?**
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+- **Why does `Store` connect `Store` to `roadmap.py`, `Filters`, `builder.py`, `compare.py`, `main.py`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `tv()` (e.g. with `JobRow()` and `list()`) actually correct?**
   _`tv()` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Global exploration`, `Overview`, `Job explorer` to the rest of the system?**
-  _345 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `Quick start`, `Dashboard modules`, `Documentation` to the rest of the system?**
+  _344 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `pipeline.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07585568917668825 - nodes in this community are weakly interconnected._
 - **Should `test_clean_utils.py` be split into smaller, more focused modules?**
   _Cohesion score 0.09333333333333334 - nodes in this community are weakly interconnected._

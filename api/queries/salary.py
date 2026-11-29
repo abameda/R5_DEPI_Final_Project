@@ -2,8 +2,11 @@
 
 `advertised` = the pay written in the posting (or the source dataset's own
 salary field). `benchmark` = a market figure the team attached afterwards
-(Paylab, Indeed, BLS ...). The two are never combined: every endpoint takes
-one `kind` and reports it back.
+(Paylab, Indeed, BLS ...). `team_estimate` = a salary the team generated for a
+posting that states no pay (the median real salary of its role family and
+seniority, so many postings share one value; stored in
+`salary_team_estimate_usd`). The kinds are never combined: every endpoint
+takes one `kind` and reports it back.
 
 All amounts are annualized USD from `salary_usd_annual`: the midpoint of the
 advertised range x periods per year (hour 2080, day 260, week 52, month 12)
@@ -21,8 +24,13 @@ from ..filters import Filters
 from ..labels import MIN_SALARY_N, salary_confidence, share
 from .market import BREAKDOWN_DIMS
 
-Kind = Literal["advertised", "benchmark"]
+Kind = Literal["advertised", "benchmark", "team_estimate"]
 PERIODS = ["year", "month", "hour", "day", "week"]
+
+
+def _value(kind: str) -> str:
+    """The amount column for a salary kind (team estimates live in their own column)."""
+    return "salary_team_estimate_usd" if kind == "team_estimate" else "salary_usd_annual"
 
 
 def _period_clause(periods: list[str] | None) -> tuple[str, list]:
@@ -41,6 +49,7 @@ def coverage(store: Store, f: Filters, periods: list[str] | None = None) -> dict
         SELECT count(*) AS postings,
                count(*) FILTER (WHERE salary_kind = 'advertised') AS advertised,
                count(*) FILTER (WHERE salary_kind = 'benchmark') AS benchmark,
+               count(*) FILTER (WHERE salary_kind = 'team_estimate') AS team_estimate,
                count(*) FILTER (WHERE salary_kind = 'advertised_unusable') AS advertised_unusable,
                count(*) FILTER (WHERE salary_kind = 'benchmark_unusable') AS benchmark_unusable
         FROM f""", params)
@@ -53,7 +62,8 @@ def coverage(store: Store, f: Filters, periods: list[str] | None = None) -> dict
     by_source = store.rows(f"""{cte}
         SELECT source_dataset AS source, count(*) AS postings,
                count(*) FILTER (WHERE salary_kind = 'advertised') AS advertised,
-               count(*) FILTER (WHERE salary_kind = 'benchmark') AS benchmark
+               count(*) FILTER (WHERE salary_kind = 'benchmark') AS benchmark,
+               count(*) FILTER (WHERE salary_kind = 'team_estimate') AS team_estimate
         FROM f GROUP BY 1 ORDER BY postings DESC""", params)
     head["advertised_share"] = share(head["advertised"], head["postings"])
     return {**head, "currencies": currencies, "periods": periods_mix, "by_source": by_source}
@@ -64,10 +74,11 @@ def salary_summary(store: Store, f: Filters, dim: str | None, kind: Kind, period
     """Quantiles of annualized USD salary, overall and per group of `dim`."""
     cte, params = f.cte()
     pc, pp = _period_clause(periods)
-    stats = """count(*) AS n, min(salary_usd_annual) AS min, max(salary_usd_annual) AS max,
-               quantile_cont(salary_usd_annual, 0.10) AS p10, quantile_cont(salary_usd_annual, 0.25) AS p25,
-               median(salary_usd_annual) AS median, quantile_cont(salary_usd_annual, 0.75) AS p75,
-               quantile_cont(salary_usd_annual, 0.90) AS p90, avg(salary_usd_annual) AS mean,
+    v = _value(kind)
+    stats = f"""count(*) AS n, min({v}) AS min, max({v}) AS max,
+               quantile_cont({v}, 0.10) AS p10, quantile_cont({v}, 0.25) AS p25,
+               median({v}) AS median, quantile_cont({v}, 0.75) AS p75,
+               quantile_cont({v}, 0.90) AS p90, avg({v}) AS mean,
                count(DISTINCT salary_currency) AS currencies"""
     base = f"salary_kind = ? {pc}"
     overall = store.one(f"{cte} SELECT {stats} FROM f WHERE {base}", [*params, kind, *pp])
@@ -106,6 +117,6 @@ def histogram(store: Store, f: Filters, kind: Kind, periods: list[str] | None, b
     pc, pp = _period_clause(periods)
     cap = 400_000
     rows = store.rows(f"""{cte}
-        SELECT least(floor(salary_usd_annual / ?) * ?, ?) AS bin, count(*) AS n FROM f
+        SELECT least(floor({_value(kind)} / ?) * ?, ?) AS bin, count(*) AS n FROM f
         WHERE salary_kind = ? {pc} GROUP BY 1 ORDER BY 1""", [*params, bin_width, bin_width, cap, kind, *pp])
     return {"kind": kind, "bin_width": bin_width, "cap": cap, "bins": rows}

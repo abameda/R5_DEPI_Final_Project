@@ -144,6 +144,24 @@ def test_salary_median_uses_advertised_only(demo):
     assert b["n"] == len(bench) and b["median"] == pytest.approx(bench.median())
 
 
+def test_team_estimates_are_their_own_kind(demo):
+    j = demo["jobs"]
+    est = j.loc[j["salary_min"].isna() & j["salary_team_estimate_usd"].notna(), "salary_team_estimate_usd"]
+    assert len(est) > 0
+    e = get(demo, "/api/salary/summary", dim="role_category", kind="team_estimate")["overall"]
+    assert e["n"] == len(est) and e["median"] == pytest.approx(est.median())
+    cov = get(demo, "/api/salary/coverage")
+    assert cov["team_estimate"] == len(est)
+    assert sum(s["team_estimate"] for s in cov["by_source"]) == len(est)
+    hist = get(demo, "/api/salary/histogram", kind="team_estimate")
+    assert sum(b["n"] for b in hist["bins"]) == len(est)
+    # postings carry the estimate in its own field; the salary amount stays empty
+    row = get(demo, "/api/jobs", page_size=50)["rows"]
+    tagged = [r for r in row if r["salary_kind"] == "team_estimate"]
+    assert tagged and all(r["salary_usd_annual"] is None and r["salary_team_estimate_usd"] for r in tagged)
+    assert all(r["salary_team_estimate_usd"] is None for r in row if r["salary_kind"] != "team_estimate")
+
+
 def test_salary_groups_below_minimum_are_hidden(demo):
     res = get(demo, "/api/salary/summary", dim="country", country="Egypt", role="Mobile")
     assert all(g["n"] >= res["min_n"] for g in res["groups"])

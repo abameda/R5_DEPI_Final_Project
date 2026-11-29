@@ -38,7 +38,7 @@ troubleshooting: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 | **Overview** | KPIs with denominators, roles, skills (written vs team-added), the role × skill *lattice*, countries, markets, seniority, pay, collections, sources |
 | **Job explorer** | server-side search, every filter, sort, pagination, posting detail with skill provenance, the original link and every other board it was posted on |
 | **Skills** | demand, technical vs soft, segment lattices, co-occurrence heatmap + network, skill profiles |
-| **Salaries** | advertised pay by role/country/seniority/skill/employer with quartiles; benchmarks in a separate view |
+| **Salaries** | advertised pay by role/country/seniority/skill/employer with quartiles; benchmarks and the team's generated estimates each in a separate, labelled view |
 | **Geography** | choropleth, concentration, country table, Arab League markets, role mix by country |
 | **Employers** | directory and profiles (job boards flagged; sample counts, not company size); a report card of how often each employer's postings state pay, skills, seniority and work mode, against the market |
 | **Time & cohorts** | monthly trends within 2023 only; the two collections as side-by-side snapshots |
@@ -113,8 +113,11 @@ It holds every row of the seven original source files, each with its untouched s
 | `cybersecurity_jobs` | 58 | `cybersecurity_jobs_expanded_6_columns.csv` | manual collection |
 
 The team file also contains salaries the team generated (`salary_value_type =
-estimated_synthetic`, 715k rows). They are not pay from a posting or a salary survey, so the
-pipeline does not load them; salaries come from the original source rows only.
+estimated_synthetic`, 715k rows): for a posting with no pay, the median real salary of the same
+role family and seniority, so many postings share one value. They are not pay from a posting or a
+salary survey, so they never enter the salary fields (which come from the original source rows
+only). They are kept in their own column, `salary_team_estimate_usd`, and the dashboard shows
+them only in a separate, labelled "Team estimates" view.
 Our own API collection (`data/raw/fresh/`, `src/collectors.py`) is added on top.
 
 ## Run
@@ -142,6 +145,7 @@ jupyter notebook notebooks/01_EDA_and_cleaning.ipynb
 | `skills_enriched` | True = some skills were added by the team, not written in the posting |
 | `salary_min/max/currency/period`, `salary_usd_annual` | parsed salary, annualized, approx. USD |
 | `salary_is_estimate` | True = market benchmark attached by the team, not the posting's pay |
+| `salary_team_estimate_usd` | annual USD the team **generated** for a posting with no pay (median for its role family and seniority); never part of `salary_usd_annual` |
 | `posted_date`, `posted_year` | Kaggle rows are 2023, API rows Oct 2026 |
 | `source_dataset`, `source_platform`, `sources`, `duplicate_count` | provenance; `sources` lists every platform a merged duplicate came from |
 

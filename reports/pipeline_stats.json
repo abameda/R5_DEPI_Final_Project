@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T20:19:57",
+  "generated_at": "2026-11-29T22:49:08",
   "stages": [
     {
       "stage": "1. raw rows loaded (all sources)",
@@ -49,5 +49,5 @@
       "Oman": 1
     }
   },
-  "runtime_seconds": 255.4
+  "runtime_seconds": 304.2
 }
