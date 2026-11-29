@@ -164,6 +164,15 @@ def jobs(f: F, page: Annotated[int, Query(ge=1)] = 1, page_size: Annotated[int, 
                   page=page, page_size=page_size, sort=sort)
 
 
+# Declared before /api/jobs/{job_id} so "lookup" is never read as a posting id.
+@app.get("/api/jobs/lookup")
+def jobs_lookup(ids: Annotated[list[str], Query(min_length=1, max_length=50)]):
+    """The visitor's saved postings in one request (at most a page), with the ids that no longer exist."""
+    if any(len(i) > 40 for i in ids):
+        raise HTTPException(422, "Invalid posting id")
+    return market.jobs_by_ids(get_store(), ids)
+
+
 @app.get("/api/jobs/{job_id}")
 def job(job_id: str):
     if len(job_id) > 40:

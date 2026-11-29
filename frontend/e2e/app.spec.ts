@@ -5,7 +5,7 @@ const ROUTES: [string, string][] = [
   ["/", "Understand the job market. See where you fit. Know what comes next."], ["/market", "Market overview"],
   ["/explorer", "Jobs"], ["/geography", "Locations"], ["/employers", "Employers"],
   ["/skills", "Skills in demand"], ["/salary", "Salaries"], ["/trends", "Over time"], ["/compare", "Compare markets"],
-  ["/compass", "Your compass"], ["/roadmap", "Roadmap"], ["/insights", "Guided insights"], ["/builder", "Insight builder"], ["/quality", "Data & methodology"],
+  ["/compass", "Your compass"], ["/roadmap", "Roadmap"], ["/saved", "Saved jobs"], ["/insights", "Guided insights"], ["/builder", "Insight builder"], ["/quality", "Data & methodology"],
 ];
 
 /** Fails the test on any console error or failed API call. */

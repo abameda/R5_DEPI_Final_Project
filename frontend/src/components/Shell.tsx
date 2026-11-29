@@ -1,7 +1,7 @@
 import * as Popover from "@radix-ui/react-popover";
 import clsx from "clsx";
 import {
-  BarChart3, Briefcase, Building2, ChevronDown, Clock3, Compass, FlaskConical, GitCompareArrows, Globe2, Home, Languages, LayoutGrid,
+  BarChart3, Bookmark, Briefcase, Building2, ChevronDown, Clock3, Compass, FlaskConical, GitCompareArrows, Globe2, Home, Languages, LayoutGrid,
   Menu, Milestone, Moon, Search, ShieldCheck, Sparkles, Sun, Wallet, X,
 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
@@ -12,12 +12,16 @@ import { useFilters, useMeta, useTheme } from "../lib/hooks";
 import { t, tv, useLang } from "../lib/i18n";
 import { useMode, type Mode } from "../lib/mode";
 import { useProfile } from "../lib/profile";
+import { useSavedJobs } from "../lib/saved";
 import { FilterBar } from "./FilterBar";
 import { Segmented } from "./ui";
 
-type NavItem = { to: string; label: string; icon: typeof Home; filters?: boolean; advanced?: boolean };
+type NavItem = { to: string; label: string; icon: typeof Home; filters?: boolean; advanced?: boolean; bar?: boolean };
 
-/** `advanced` pages hold the analysis and methodology; Simple mode leaves them out of the menu. */
+/**
+ * `advanced` pages hold the analysis and methodology; Simple mode leaves them out of the menu.
+ * `bar: false` items stay out of the xl top bar, which has its own button for them.
+ */
 export const nav = (): { group: string; items: NavItem[] }[] => [
   { group: t("Discover", "اكتشف"), items: [
     { to: "/", label: t("Home", "الرئيسية"), icon: Home, filters: false },
@@ -26,6 +30,7 @@ export const nav = (): { group: string; items: NavItem[] }[] => [
   { group: t("You", "أنت"), items: [
     { to: "/compass", label: t("Your compass", "بوصلتك"), icon: Compass, filters: false },
     { to: "/roadmap", label: t("Roadmap", "خارطة الطريق"), icon: Milestone, filters: false },
+    { to: "/saved", label: t("Saved jobs", "الوظائف المحفوظة"), icon: Bookmark, filters: false, bar: false },
   ] },
   { group: t("Market", "السوق"), items: [
     { to: "/market", label: t("Market overview", "نظرة على السوق"), icon: LayoutGrid, advanced: true },
@@ -163,6 +168,7 @@ function TopBar({ open, onMenu }: { open: boolean; onMenu: () => void }) {
               <span className="tnum text-ink-3"> · {t(`${profile.skills.length} skills`, `${profile.skills.length} مهارات`)}</span></span>
             : <span>{t("Add your skills", "أضف مهاراتك")}</span>}
         </NavLink>
+        <SavedLink />
         <div className="hidden px-1 xl:block"><ModeSwitch /></div>
         <button type="button" onClick={() => setLang(lang === "ar" ? "en" : "ar")}
           lang={lang === "ar" ? "en" : "ar"} title={lang === "ar" ? "Switch to English" : "التبديل إلى العربية"}
@@ -177,6 +183,21 @@ function TopBar({ open, onMenu }: { open: boolean; onMenu: () => void }) {
         </button>
       </div>
     </div>
+  );
+}
+
+/** Saved jobs from anywhere, with how many there are. */
+function SavedLink() {
+  const { saved } = useSavedJobs();
+  const n = saved.length;
+  const label = n ? t(`Saved jobs (${n})`, `الوظائف المحفوظة (${n})`) : t("Saved jobs", "الوظائف المحفوظة");
+  return (
+    <NavLink to="/saved" aria-label={label} title={label}
+      className={({ isActive }) => clsx("relative grid size-9 place-items-center rounded-lg no-underline transition-colors",
+        isActive ? "bg-accent-soft text-accent-ink" : "text-ink-2 hover:bg-panel-2 hover:text-ink")}>
+      <Bookmark size={16} aria-hidden fill={n ? "currentColor" : "none"} />
+      {n > 0 && <span aria-hidden className="tnum absolute -end-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[0.6875rem] font-semibold leading-none text-white dark:text-[#0b0f17]">{n}</span>}
+    </NavLink>
   );
 }
 
@@ -236,8 +257,9 @@ function useMenu() {
   const [mode] = useMode();
   const qs = new URLSearchParams(filterParams(filters)).toString();
   const groups = nav().map((g) => ({ ...g, items: g.items.filter((i) => mode === "advanced" || !i.advanced) })).filter((g) => g.items.length);
+  const barGroups = groups.map((g) => ({ ...g, items: g.items.filter((i) => i.bar !== false) })).filter((g) => g.items.length);
   const to = (it: NavItem) => ({ pathname: it.to, search: qs && it.filters !== false ? `?${qs}` : "" });
-  return { groups, to };
+  return { groups, barGroups, to };
 }
 
 type LinkTo = ReturnType<typeof useMenu>["to"];
@@ -247,10 +269,10 @@ const barState = (active: boolean) => active ? "bg-accent-soft font-medium text-
 
 /** xl and up: small groups sit in the bar as links, larger ones open as a dropdown. */
 function TopNav() {
-  const { groups, to } = useMenu();
+  const { barGroups, to } = useMenu();
   return (
     <nav aria-label={t("Main navigation", "التنقل الرئيسي")} className="hidden items-center gap-0.5 xl:flex">
-      {groups.flatMap((g) => g.items.length <= 2
+      {barGroups.flatMap((g) => g.items.length <= 2
         ? g.items.map((it) => (
           <NavLink key={it.to} to={to(it)} end={it.to === "/"} className={({ isActive }) => clsx(barItem, barState(isActive))}>{it.label}</NavLink>
         ))
@@ -279,6 +301,8 @@ function NavMenu({ label, items, to }: { label: string; items: NavItem[]; to: Li
 }
 
 function MenuLink({ item, to, onClick }: { item: NavItem; to: LinkTo; onClick?: () => void }) {
+  const { saved } = useSavedJobs();
+  const count = item.to === "/saved" && saved.length ? saved.length : null;
   return (
     <NavLink to={to(item)} end={item.to === "/"} onClick={onClick}
       className={({ isActive }) => clsx("group flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm no-underline transition-colors",
@@ -286,6 +310,8 @@ function MenuLink({ item, to, onClick }: { item: NavItem; to: LinkTo; onClick?: 
       {({ isActive }) => (<>
         <item.icon size={16} strokeWidth={1.75} aria-hidden className={isActive ? "text-accent" : "text-ink-3 group-hover:text-ink-2"} />
         {item.label}
+        {count !== null && <span className="tnum ms-auto rounded-full bg-panel-2 px-1.5 text-xs font-medium text-ink-2 ring-1 ring-line ring-inset">
+          {count}<span className="sr-only">{t(" saved", " محفوظة")}</span></span>}
       </>)}
     </NavLink>
   );

@@ -160,6 +160,17 @@ def list_jobs(store: Store, f: Filters, page: int, page_size: int, sort: str) ->
     return {"total": total, "page": page, "page_size": page_size, "sort": sort, "rows": rows}
 
 
+def jobs_by_ids(store: Store, ids: list[str]) -> dict:
+    """Postings by id in the requested order; ids a data rebuild removed come back in `missing`."""
+    ids = list(dict.fromkeys(ids))
+    rows = store.rows(f"SELECT {LIST_COLUMNS} FROM jobs WHERE job_id IN ({', '.join('?' * len(ids))})", ids)
+    _attach_skills(store, rows)
+    by = {r["job_id"]: r for r in rows}
+    for r in rows:
+        r.pop("jid")
+    return {"rows": [by[i] for i in ids if i in by], "missing": [i for i in ids if i not in by]}
+
+
 def job_detail(store: Store, job_id: str) -> dict:
     rows = store.rows(f"SELECT {LIST_COLUMNS}, description, sources, search_keyword FROM jobs WHERE job_id = ?",
                       [job_id])

@@ -166,6 +166,21 @@ def test_job_detail_has_skill_provenance(demo):
     assert all("observed" in s for s in detail["skill_list"])
 
 
+def test_saved_jobs_lookup_keeps_order_and_reports_missing(demo):
+    ids = [r["job_id"] for r in get(demo, "/api/jobs", page_size=3)["rows"]]
+    res = get(demo, "/api/jobs/lookup", ids=[ids[2], "gone-after-rebuild", ids[0]])
+    assert [r["job_id"] for r in res["rows"]] == [ids[2], ids[0]]
+    assert res["missing"] == ["gone-after-rebuild"]
+    assert all("skill_list" in r and "jid" not in r for r in res["rows"])
+
+
+def test_saved_jobs_lookup_is_capped_at_a_page(demo):
+    c = demo["client"]
+    assert c.get("/api/jobs/lookup", params={"ids": [f"id{i}" for i in range(51)]}).status_code == 422
+    assert c.get("/api/jobs/lookup").status_code == 422
+    assert c.get("/api/jobs/lookup", params={"ids": ["x" * 41]}).status_code == 422
+
+
 def test_search_escapes_like_wildcards(demo):
     assert get(demo, "/api/jobs", q="%")["total"] == 0
 
@@ -458,7 +473,7 @@ def test_analytics_answers_are_cacheable_on_the_cdn(demo):
 
 def test_raw_postings_and_health_are_not_cached_on_the_cdn(demo):
     job_id = get(demo, "/api/jobs", page_size=1)["rows"][0]["job_id"]
-    for url in ("/api/jobs", f"/api/jobs/{job_id}", "/api/health"):
+    for url in ("/api/jobs", f"/api/jobs/{job_id}", f"/api/jobs/lookup?ids={job_id}", "/api/health"):
         r = demo["client"].get(url)
         assert r.status_code == 200
         assert "Vercel-CDN-Cache-Control" not in r.headers, url

@@ -9,6 +9,7 @@ import { t, tv } from "../lib/i18n";
 import { haveSet, useProfile } from "../lib/profile";
 import type { CareerGap, Job } from "../lib/types";
 import { CoverageStrip } from "./Coverage";
+import { SaveToggle } from "./SaveJob";
 import { SkillPicker } from "./SkillPicker";
 import { Advanced, ErrorState, Pill, Skeleton } from "./ui";
 
@@ -16,6 +17,21 @@ const PERIODS: Record<string, string> = { year: "سنة", month: "شهر", week:
 const period = (p: string | null) => (p ? t(p, PERIODS[p] ?? p) : "");
 export const noEmployer = () => t("Employer not given", "جهة التوظيف غير مذكورة");
 export const noCountry = () => t("No single country", "بلا دولة محددة");
+
+/** The details beside a job list: a sticky column from xl, a sheet over the page below it. */
+export function JobPanel({ id, onClose }: { id: string; onClose: () => void }) {
+  return (<>
+    <div className="fixed inset-0 z-40 bg-[#0e1525]/35 xl:hidden" onClick={onClose} aria-hidden />
+    <aside aria-label={t("Job details", "تفاصيل الوظيفة")}
+      className="fixed inset-y-0 end-0 z-50 w-full overflow-hidden bg-panel shadow-panel sm:w-[min(600px,92vw)] sm:border-s sm:border-line
+        xl:sticky xl:inset-auto xl:top-[calc(var(--filters-h,0px)+1.5rem)] xl:z-auto xl:h-[calc(100vh-var(--filters-h,0px)-3rem)] xl:w-auto xl:rounded-xl xl:border xl:shadow-none">
+      <JobDetail id={id} onClose={onClose} />
+    </aside>
+  </>);
+}
+
+/** Columns for a job list with its details panel open beside it. */
+export const withPanel = "xl:grid-cols-[minmax(0,1fr)_minmax(460px,0.9fr)]";
 
 /**
  * A posting read against the visitor: what it asks for, what they have, and
@@ -42,8 +58,11 @@ export function JobDetail({ id, onClose }: { id: string; onClose: () => void }) 
             {j.company_is_placeholder && <span className="text-ink-3">{t(" · job board / hidden employer", " · موقع توظيف / جهة غير معلنة")}</span>}
             {" · "}<bdi>{j.location ?? (j.country ? tv(j.country) : noCountry())}</bdi></p>}
         </div>
-        <button type="button" onClick={onClose} aria-label={t("Close details", "إغلاق التفاصيل")}
-          className="grid size-9 shrink-0 place-items-center rounded-lg text-ink-3 hover:bg-panel-2 hover:text-ink"><X size={18} /></button>
+        <div className="flex shrink-0 items-center gap-1">
+          {j && <SaveToggle job={j} labeled />}
+          <button type="button" onClick={onClose} aria-label={t("Close details", "إغلاق التفاصيل")}
+            className="grid size-9 shrink-0 place-items-center rounded-lg text-ink-3 hover:bg-panel-2 hover:text-ink"><X size={18} /></button>
+        </div>
       </div>
       <div className="min-h-0 flex-1 overflow-auto px-5 py-5 sm:px-6">
         {q.error ? <ErrorState error={q.error} retry={() => q.refetch()} /> : !j ? <div className="space-y-4"><Skeleton h={64} /><Skeleton h={180} /><Skeleton h={120} /></div> : (
