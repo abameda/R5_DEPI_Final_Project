@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a7b7fd6e`
+- Built from commit: `72308acd`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -34,11 +34,11 @@
 - Components
 - test_loaders.py
 - main.py
-- Home.tsx
+- tv
 - main.tsx
 - package.json
 - compilerOptions
-- tv
+- Home.tsx
 - test_integrity_real.py
 - dependencies
 - devDependencies
@@ -65,7 +65,7 @@
 - Store
 - Feature coverage
 - Roadmap page: design
-- filters.py
+- Compare.tsx
 - filters.ts
 - frontend.md
 - AGENTS.md
@@ -73,17 +73,17 @@
 - make_demo_data.py
 - db.py
 - types.ts
-- CompassDial.tsx
+- Series
 - Review Focus
 - Boundary
 - Quality.tsx
 - Fresh data sources
-- Compare.tsx
+- filters.py
 - standardize_location
 - map_merged_45k
 - TeamSource
 - load_team_cleaned
-- Series
+- CompassDial.tsx
 - hooks.ts
 - api.ts
 - vite.config.ts
@@ -189,9 +189,9 @@ Nodes (5): fixture, Offline tests for loading the team's cleaned dataset (tiny f
 Cohesion: 0.19
 Nodes (36): get_store(), breakdown(), cached(), career_gap(), career_roadmap(), companies(), company_profile(), crosstab() (+28 more)
 
-### Community 18 - "Home.tsx"
-Cohesion: 0.16
-Nodes (14): EMPTY_FILTERS, LOCATION_KEYS, MatchScope, Recency, scopeText(), base, whereOptions(), Where (+6 more)
+### Community 18 - "tv"
+Cohesion: 0.17
+Nodes (18): ActiveChips(), AsyncFacet(), Facet(), facetLabel(), facets(), groupBy(), more(), MoreFilters() (+10 more)
 
 ### Community 19 - "main.tsx"
 Cohesion: 0.06
@@ -205,9 +205,9 @@ Nodes (18): name, private, type, version, cmdk, echarts, @fontsource-variable/ge
 Cohesion: 0.12
 Nodes (16): compilerOptions, isolatedModules, jsx, lib, module, moduleResolution, noEmit, noFallthroughCasesInSwitch (+8 more)
 
-### Community 22 - "tv"
-Cohesion: 0.17
-Nodes (18): ActiveChips(), AsyncFacet(), Facet(), facetLabel(), facets(), groupBy(), more(), MoreFilters() (+10 more)
+### Community 22 - "Home.tsx"
+Cohesion: 0.16
+Nodes (14): EMPTY_FILTERS, LOCATION_KEYS, MatchScope, Recency, scopeText(), base, whereOptions(), Where (+6 more)
 
 ### Community 23 - "test_integrity_real.py"
 Cohesion: 0.22
@@ -313,9 +313,9 @@ Nodes (5): 1. Project requirements (Project Documentation, section 3), 2. Brief 
 Cohesion: 0.15
 Nodes (12): Anti-goals (a failure even if it works), API, Exclude list, Goals, Left to the builder, Non-goals, Roadmap page: design, roadmap.sh links (+4 more)
 
-### Community 49 - "filters.py"
-Cohesion: 0.25
-Nodes (6): filters_from_query(), date, Query, The global filter set shared by every analytical endpoint. Filters arrive as…, Where postings are listed: per-platform coverage of a segment ("Where should I…, where_to_search()
+### Community 49 - "Compare.tsx"
+Cohesion: 0.17
+Nodes (13): filterBody(), Compare(), currentSegment(), EDIT_DIMS, groupWords(), MetricRow, PRESETS, readSegment() (+5 more)
 
 ### Community 50 - "filters.ts"
 Cohesion: 0.24
@@ -333,9 +333,9 @@ Nodes (11): Any, Path, Read-only access to the DuckDB analytical store + a small
 Cohesion: 0.09
 Nodes (29): CategoryRow, CoLink, Cooc, Count, CountryRow, GapSkill, Geo, Kpis (+21 more)
 
-### Community 58 - "CompassDial.tsx"
-Cohesion: 0.54
-Nodes (6): at(), CompassDial(), isRtl(), dialAngle(), useCountUp(), usePrefersReducedMotion()
+### Community 58 - "Series"
+Cohesion: 0.25
+Nodes (11): categorize_role(), _contains(), infer_seniority(), Series, Collapse ~100 spellings ('full_time', "['Full-Time']", 'Vollzeit',…, str.contains with plain "(...)" groups turned into "(?:...)" groups (we only…, standardize_job_type(), Keep postings whose title is a tech role (the pipeline's own rule), so general… (+3 more)
 
 ### Community 59 - "Review Focus"
 Cohesion: 0.29
@@ -349,9 +349,9 @@ Nodes (7): FIELDS, MissingCell(), pipe(), PIPELINE_AR, Q, Quality(), SECTIONS()
 Cohesion: 0.40
 Nodes (5): Checked and not used, Fresh data sources, Off by default, Rules for the dashboard, Sources used by default (no key)
 
-### Community 63 - "Compare.tsx"
-Cohesion: 0.17
-Nodes (13): filterBody(), Compare(), currentSegment(), EDIT_DIMS, groupWords(), MetricRow, PRESETS, readSegment() (+5 more)
+### Community 63 - "filters.py"
+Cohesion: 0.25
+Nodes (6): filters_from_query(), date, Query, The global filter set shared by every analytical endpoint. Filters arrive as…, Where postings are listed: per-platform coverage of a segment ("Where should I…, where_to_search()
 
 ### Community 64 - "standardize_location"
 Cohesion: 0.17
@@ -369,9 +369,9 @@ Nodes (3): NamedTuple, How one source of the team file maps to staging rows: the
 Cohesion: 0.67
 Nodes (3): load_team_cleaned(), Path, The team's audited dataset -> staging rows of all seven sources.
 
-### Community 68 - "Series"
-Cohesion: 0.25
-Nodes (11): categorize_role(), _contains(), infer_seniority(), Series, Collapse ~100 spellings ('full_time', "['Full-Time']", 'Vollzeit',…, str.contains with plain "(...)" groups turned into "(?:...)" groups (we only…, standardize_job_type(), Keep postings whose title is a tech role (the pipeline's own rule), so general… (+3 more)
+### Community 68 - "CompassDial.tsx"
+Cohesion: 0.54
+Nodes (6): at(), CompassDial(), isRtl(), dialAngle(), useCountUp(), usePrefersReducedMotion()
 
 ### Community 69 - "hooks.ts"
 Cohesion: 0.27
@@ -401,11 +401,11 @@ Nodes (3): DataFrame, Mid-point of min/max, annualized and converted to USD. Val
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `t()` connect `t` to `Geography.tsx`, `hooks.ts`, `Salary.tsx`, `fmtInt`, `filters.ts`, `main.tsx`, `Home.tsx`, `Quality.tsx`, `tv`, `Boundary`, `Compass.tsx`, `Compare.tsx`?**
+- **Why does `t()` connect `t` to `Geography.tsx`, `hooks.ts`, `Salary.tsx`, `fmtInt`, `Compare.tsx`, `tv`, `main.tsx`, `filters.ts`, `Quality.tsx`, `Home.tsx`, `Boundary`, `Compass.tsx`?**
   _High betweenness centrality (0.031) - this node is a cross-community bridge._
-- **Why does `react` connect `Compass.tsx` to `Geography.tsx`, `t`, `hooks.ts`, `profile.ts`, `Salary.tsx`, `fmtInt`, `Home.tsx`, `main.tsx`, `package.json`, `tv`, `CompassDial.tsx`, `Quality.tsx`, `Compare.tsx`?**
+- **Why does `react` connect `Compass.tsx` to `Geography.tsx`, `t`, `CompassDial.tsx`, `hooks.ts`, `profile.ts`, `Salary.tsx`, `fmtInt`, `Compare.tsx`, `tv`, `main.tsx`, `package.json`, `Home.tsx`, `Quality.tsx`?**
   _High betweenness centrality (0.015) - this node is a cross-community bridge._
-- **Why does `Filters` connect `Filters` to `filters.py`, `BuilderRequest`, `Store`, `main.py`?**
+- **Why does `Filters` connect `Filters` to `main.py`, `BuilderRequest`, `Store`, `filters.py`?**
   _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `tv()` (e.g. with `list()` and `Chip()`) actually correct?**
   _`tv()` has 2 INFERRED edges - model-reasoned connections that need verification._
