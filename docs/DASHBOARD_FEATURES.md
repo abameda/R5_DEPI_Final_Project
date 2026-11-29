@@ -15,6 +15,7 @@ unique postings are in view, their collection mix and how skills are being count
 | | Time & cohorts | `/trends` | How did demand move within 2023, and how do the two collections differ? |
 | | Compare markets | `/compare` | How do two segments differ, normalized and with warnings? |
 | Plan | Your compass | `/compass` | How do my skills match a role, what should I learn next, and what does it pay where I want to work? |
+| | Saved jobs | `/saved` | Which postings did I keep to come back to, and are they still in the data? |
 | | Guided insights | `/insights` | What stands out in this selection, in plain sentences? |
 | | Insight builder | `/builder` | Let me build my own aggregate view and export it |
 | Trust | Data & methodology | `/quality` | How was this built and what can it not tell me? |
@@ -67,7 +68,22 @@ browsable), result count. Each row: title, employer (job boards flagged), locati
 and work mode, role, seniority, employment type, advertised salary (benchmarks labelled),
 date, source, first skills (written = filled chip, added = dashed). Detail panel (`?job=`):
 all attributes, salary as stated and annualized, skill provenance counts, description
-(RTL-aware), sources the posting was found on, original link.
+(RTL-aware), sources the posting was found on, original link. A bookmark on every row and a
+**Save** button in the detail panel keep the posting in *Saved jobs* (below).
+
+### Saved jobs (`/saved`)
+Postings the visitor saved, kept **in this browser only** (`localStorage` key `jmi-saved`,
+the same no-accounts pattern as the compass profile in `frontend/src/lib/profile.ts`;
+store and hook in `frontend/src/lib/saved.ts`). Each entry stores the id, title, employer,
+country and save date, so the list draws at once; the page then refreshes every row with
+**one** request, `GET /api/jobs/lookup?ids=…` (at most 50 ids, the page-size cap; rate
+limited and never cached on the CDN like every `/api/jobs*` call), so saved jobs are never
+fetched one by one. A posting a data rebuild removed comes back in the response's `missing`
+list and shows as "No longer in the dataset" with a Remove button instead of an error. The
+list holds up to 50 postings (the save button says when it is full), is newest first, follows
+other tabs, and can be copied as plain text (title — employer — country — link). The save
+control is a toggle button (`aria-pressed`, a filled bookmark when saved, a tooltip). The top
+bar's bookmark shows how many are saved; the menu lists *Saved jobs* under "You" with the count.
 
 ### Skills intelligence
 *Demand*: top 30 skills with written/added split, category filter, technical vs soft-skill

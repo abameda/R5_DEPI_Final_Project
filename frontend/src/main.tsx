@@ -16,6 +16,7 @@ const Salary = lazy(() => import("./pages/Salary"));
 const Geography = lazy(() => import("./pages/Geography"));
 const Compass = lazy(() => import("./pages/Compass"));
 const Roadmap = lazy(() => import("./pages/Roadmap"));
+const Saved = lazy(() => import("./pages/Saved"));
 const Compare = lazy(() => import("./pages/Compare"));
 const Employers = lazy(() => import("./pages/Employers"));
 const Trends = lazy(() => import("./pages/Trends"));
@@ -68,6 +69,7 @@ createRoot(document.getElementById("root")!).render(
               <Route path="/compass" element={<Compass />} />
               <Route path="/career" element={<CareerRedirect />} />
               <Route path="/roadmap" element={<Roadmap />} />
+              <Route path="/saved" element={<Saved />} />
               <Route path="/compare" element={<Compare />} />
               <Route path="/employers" element={<Employers />} />
               <Route path="/trends" element={<Trends />} />

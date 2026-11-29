@@ -217,10 +217,10 @@ export function ErrorState({ error, retry }: { error: Error | null; retry?: () =
   );
 }
 
-export function Empty({ title = t("No postings match these filters", "لا توجد إعلانات تطابق هذه الفلاتر"), hint, action }: { title?: string; hint?: ReactNode; action?: ReactNode }) {
+export function Empty({ title = t("No postings match these filters", "لا توجد إعلانات تطابق هذه الفلاتر"), hint, action, icon }: { title?: string; hint?: ReactNode; action?: ReactNode; icon?: ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-2 px-4 py-10 text-center">
-      <span className="mb-1 grid size-10 place-items-center rounded-full bg-panel-2 text-ink-3"><SearchX size={18} /></span>
+      <span className="mb-1 grid size-10 place-items-center rounded-full bg-panel-2 text-ink-3">{icon ?? <SearchX size={18} />}</span>
       <p className="font-medium text-ink">{title}</p>
       <p className="max-w-md text-sm text-ink-2">{hint ?? t("Remove a filter or widen the date range to bring postings back.", "أزِل أحد الفلاتر أو وسِّع نطاق التاريخ لإظهار الإعلانات.")}</p>
       {action}
