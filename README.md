@@ -5,7 +5,7 @@ Egyptian and Arab engineers see where tech opportunities are (Arab, internationa
 which skills they require, what pay is advertised and what to learn next.
 Full planning and requirements: `Project Documentation33_final.pdf`.
 
-The dashboard works on **591,142 unique postings** from 9 sources (159 countries, 1,475
+The dashboard works on **591,143 unique postings** from 9 sources (159 countries, 1,475
 skills). Every figure shows its population and provenance: skills written in the posting vs
 added by the team, advertised salaries vs market benchmarks, the 2023 Kaggle archive vs the
 2024–26 collection. Findings describe the collected sample, not the whole labour market.
@@ -17,8 +17,8 @@ Requires **Python 3.12+** (pinned numpy 2.5 / pandas 3.1) and **Node.js 20+**.
 ```bash
 python -m venv .venv && .venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-# put the raw files in data/raw/ (see "Data"), then:
-python src/pipeline.py                                 # raw -> data/processed/ + reports/   (~2-3 min)
+# put the team's cleaned dataset in data/raw/ (see "Data"), then:
+python src/pipeline.py                                 # -> data/processed/ + reports/        (~4 min)
 python src/build_analytics.py                          # -> data/analytics/jmi.duckdb        (~3 s)
 cd frontend && npm ci && npm run build && cd ..        # -> frontend/dist
 uvicorn api.main:app --port 8000                       # open http://localhost:8000
@@ -62,10 +62,10 @@ light and dark themes, keyboard accessible, responsive down to phones.
 ## Repository layout
 
 ```
-data/raw/            raw source files (not in git, see "Data" below)
+data/raw/            the team's cleaned dataset + our API collection (not in git, see "Data" below)
 data/processed/      pipeline outputs (not in git)
 src/clean_utils.py   reusable cleaning rules (text, PII, country, market, skills, salary)
-src/loaders.py       one loader per source -> shared staging columns
+src/loaders.py       team dataset -> one mapping per original source -> shared staging columns
 src/collectors.py    fresh postings from official public job APIs -> data/raw/fresh/
 src/pipeline.py      runs everything: load -> clean -> deduplicate -> save + report
 scripts/00_peek_raw.py   quick column profile of every raw file
@@ -94,17 +94,28 @@ pip install -r requirements.txt
 
 ## Data
 
-Put the raw files in `data/raw/` (unzip `before cleaning.zip` there):
+The pipeline reads the team's cleaned and audited dataset. Download `jobs.csv.gz` (202 MB,
+775,155 rows, 123 columns) from the team's `Job_Market_Project` OneDrive folder and save it as
+`data/raw/jobs_cleaned_audited.csv.gz`. (The three `jobs_cleaned_audited.csv.gz.part-00*`
+files in that folder are the same file split in three.)
 
-| File | Rows | Source |
-|---|---:|---|
-| `International_Tech_Jobs_Filtered.csv` | 705,866 | Kaggle data-jobs 2023 (non-Arab locations) |
-| `Merged_Tech_Jobs_45k_skills_enriched_AFTER_ADDING_SKILLS.xlsx` | 45,591 | team merge: API postings + Kaggle 2023 Arab locations |
-| `tech_jobs_jooble_careerjet_AGNABY[_after_adding_skills].csv` | 18,583 | Jooble + Careerjet APIs |
-| `startup_jobs_foreign[_after_adding_skills].csv` | 3,543 | startup.jobs |
-| `remote_tech_jobs_foreign[_after_adding_skills].csv` | 1,075 | RemoteOK, WWR, Himalayas, Arbeitnow … |
-| `arab_tech_jobs_skills_enriched_AFTER_ADDING_SKILLS_439.csv` | 439 | Wuzzuf-style, ATS exports, ArabJobs corpus |
-| `cybersecurity_jobs_expanded_6_columns.csv` | 58 | manual collection |
+It holds every row of the seven original source files, each with its untouched source row
+(`source_row_json`) plus the team's cleaned title, company and country:
+
+| Team `source_dataset` | Rows | Original file | Source |
+|---|---:|---|---|
+| `international_jobs` | 705,866 | `International_Tech_Jobs_Filtered.csv` | Kaggle data-jobs 2023 (non-Arab locations) |
+| `merged_tech_jobs` | 45,591 | `Merged_Tech_Jobs_45k_…xlsx` | team merge: API postings + Kaggle 2023 Arab locations |
+| `jooble_careerjet_jobs` | 18,583 | `tech_jobs_jooble_careerjet_AGNABY…csv` | Jooble + Careerjet APIs |
+| `startup_jobs` | 3,543 | `startup_jobs_foreign…csv` | startup.jobs |
+| `remote_tech_jobs` | 1,075 | `remote_tech_jobs_foreign…csv` | RemoteOK, WWR, Himalayas, Arbeitnow … |
+| `arab_tech_jobs` | 439 | `arab_tech_jobs_…_439.csv` | Wuzzuf-style, ATS exports, ArabJobs corpus |
+| `cybersecurity_jobs` | 58 | `cybersecurity_jobs_expanded_6_columns.csv` | manual collection |
+
+The team file also contains salaries the team generated (`salary_value_type =
+estimated_synthetic`, 715k rows). They are not pay from a posting or a salary survey, so the
+pipeline does not load them; salaries come from the original source rows only.
+Our own API collection (`data/raw/fresh/`, `src/collectors.py`) is added on top.
 
 ## Run
 

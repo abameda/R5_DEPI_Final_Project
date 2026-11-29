@@ -3,7 +3,7 @@
 ## Local (recommended for the DEPI demo)
 
 Requirements: Python 3.12+ (developed on 3.14), Node.js 20+ (developed on 24), ~2 GB free
-disk, the raw files from the team Drive.
+disk, the team's cleaned dataset (`jobs.csv.gz` from the team's OneDrive folder).
 
 ```bash
 # 1. Python environment
@@ -11,8 +11,8 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 
-# 2. Data: unzip "before cleaning.zip" into data/raw/, then
-python src/pipeline.py            # ~2-3 min -> data/processed/ + reports/
+# 2. Data: save the team's jobs.csv.gz as data/raw/jobs_cleaned_audited.csv.gz, then
+python src/pipeline.py            # ~4 min   -> data/processed/ + reports/
 python src/build_analytics.py     # ~3 s     -> data/analytics/jmi.duckdb
 
 # 3. Front end
@@ -112,6 +112,19 @@ deploy would have no store, so `vercel.json` turns Git deployments off
 (`git.deploymentEnabled: false`); deploy from the CLI only.
 
 Run both services locally with `vercel dev`.
+
+Speed settings (measured on 29 Nov 2026: the app itself answers in ~4 ms, but a request from
+Egypt took ~330 ms because the function ran in Washington DC while the visitor entered Vercel
+in Frankfurt):
+
+* `"regions": ["fra1"]` runs the API in Frankfurt, the Vercel region closest to Egypt and the Gulf.
+* The API marks successful analytics GET answers as cacheable on Vercel's CDN for a day
+  (`Vercel-CDN-Cache-Control`) and in the browser for 5 minutes (`CDN_CACHE_SECONDS`,
+  `BROWSER_CACHE_SECONDS` in `api/main.py`). Raw postings (`/api/jobs`) and `/api/health`
+  are never cached on the CDN. Built assets under `/assets/` are cached for a year (their
+  file names change with every build).
+* After deploying a **new store**, purge the CDN so nobody gets yesterday's answers:
+  `vercel cache purge --type cdn --yes`.
 
 ## Rebuilding after data changes
 

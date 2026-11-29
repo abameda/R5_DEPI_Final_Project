@@ -1,10 +1,13 @@
-"""Cleaning pipeline: raw files  ->  one clean, deduplicated dataset.
+"""Cleaning pipeline: the team's cleaned dataset  ->  one clean, deduplicated dataset.
 
 Run from the project root:
     python src/pipeline.py
 
+Input: data/raw/jobs_cleaned_audited.csv.gz (the team's audited file, seven
+sources) + our own API collection in data/raw/fresh/ (see loaders.py).
+
 Steps (record counts are logged after each one, FR-28):
-    1. Load every source with its own loader            (loaders.py)
+    1. Load every source with its own mapping           (loaders.py)
     2. Clean text, remove personal data                  (FR-06, FR-07)
     3. Standardize country, work mode, market type       (FR-04, FR-08)
     4. Standardize job type, seniority, role, language   (FR-05, FR-10)
@@ -395,7 +398,7 @@ def main(out: Path = OUT) -> None:
 
     df = load_all(stages)
     raw_counts = df[["source_dataset"]].copy()
-    # Evidence for the 'Sudan' correction (see load_merged_45k): the Kaggle rows
+    # Evidence for the 'Sudan' correction (see map_merged_45k): the Kaggle rows
     # searched from 'Sudan' and the country rebuilt from their real location.
     sudan = df["source_dataset"].eq("kaggle_2023_arab_search") & df["search_keyword"].eq("Sudan")
     sudan_countries = df.loc[sudan, "country_raw"].fillna("(missing)").value_counts()

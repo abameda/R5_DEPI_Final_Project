@@ -447,3 +447,25 @@ def test_companies_sort_by_pay_stated(demo):
     rows = get(demo, "/api/companies", sort="pay_stated", page_size=100)["rows"]
     ranked = [r["pay_stated"] / r["postings"] for r in rows if r["postings"] >= 10]
     assert ranked == sorted(ranked, reverse=True)
+
+
+# --- HTTP caching (the store is read-only for the life of a deployment) -------
+def test_analytics_answers_are_cacheable_on_the_cdn(demo):
+    r = demo["client"].get("/api/overview")
+    assert r.headers["Vercel-CDN-Cache-Control"] == "max-age=86400"
+    assert r.headers["Cache-Control"] == "public, max-age=300"
+
+
+def test_raw_postings_and_health_are_not_cached_on_the_cdn(demo):
+    job_id = get(demo, "/api/jobs", page_size=1)["rows"][0]["job_id"]
+    for url in ("/api/jobs", f"/api/jobs/{job_id}", "/api/health"):
+        r = demo["client"].get(url)
+        assert r.status_code == 200
+        assert "Vercel-CDN-Cache-Control" not in r.headers, url
+
+
+def test_errors_and_posts_are_not_cached(demo):
+    bad = demo["client"].get("/api/breakdown", params={"dim": "not_a_dimension"})
+    assert bad.status_code >= 400 and "Vercel-CDN-Cache-Control" not in bad.headers
+    post = demo["client"].post("/api/compare", json={})
+    assert "Vercel-CDN-Cache-Control" not in post.headers

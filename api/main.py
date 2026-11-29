@@ -58,6 +58,30 @@ async def raw_rate_limit(request: Request, call_next):
     return await call_next(request)
 
 
+# The store is read-only for the life of a deployment, so a successful GET answer
+# only changes when the site is redeployed: Vercel's CDN may keep it for a day
+# (`Vercel-CDN-Cache-Control`, read by Vercel only) and browsers for 5 minutes.
+# Raw postings are not cached anywhere shared, so the per-client limit above
+# still counts every page (NFR-08); the health check must always be live.
+CDN_CACHE_SECONDS = 86_400
+BROWSER_CACHE_SECONDS = 300
+NOT_SHARED_CACHE = ("/api/jobs", "/api/health")
+
+
+@app.middleware("http")
+async def cache_headers(request: Request, call_next):
+    response = await call_next(request)
+    path = request.url.path
+    if request.method != "GET" or response.status_code != 200:
+        return response
+    if path.startswith("/assets/"):  # hashed file names: a new build gets new names
+        response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+    elif path.startswith("/api/") and not path.startswith(NOT_SHARED_CACHE):
+        response.headers["Cache-Control"] = f"public, max-age={BROWSER_CACHE_SECONDS}"
+        response.headers["Vercel-CDN-Cache-Control"] = f"max-age={CDN_CACHE_SECONDS}"
+    return response
+
+
 @app.middleware("http")
 async def timing(request: Request, call_next):
     t = time.perf_counter()

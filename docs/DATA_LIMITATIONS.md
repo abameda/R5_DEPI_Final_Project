@@ -4,7 +4,7 @@ What the dataset can and cannot prove, and how the dashboard keeps each limit vi
 
 ## It is a sample of postings, not the labour market
 
-* 591,142 unique postings collected from 9 sources. Counts describe **this sample**:
+* 591,143 unique postings collected from 9 sources. Counts describe **this sample**:
   not hiring volumes, vacancies, company size or the whole market (project scope,
   section 1.1 "Out of scope").
 * Shown on: the rail footer, the methodology page, the Employers page header and
