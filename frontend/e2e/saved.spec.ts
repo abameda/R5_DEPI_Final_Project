@@ -14,8 +14,9 @@ test("save jobs from the list and the detail, reload, find them in Saved jobs an
   // from the detail panel of the second row
   await main.getByRole("listitem").nth(1).getByRole("button").first().click();
   const detail = page.getByRole("complementary", { name: "Job details" });
-  const second = (await detail.getByRole("heading", { level: 2 }).textContent())!;
   const panelSave = detail.getByRole("button", { name: "Save", exact: true });
+  await expect(panelSave).toBeVisible(); // shown once the posting has loaded, so the heading is its title
+  const second = (await detail.getByRole("heading", { level: 2 }).textContent())!;
   await panelSave.click();
   await expect(panelSave).toHaveAttribute("aria-pressed", "true");
   await expect(main.getByRole("button", { name: `Save ${second}` }).first()).toHaveAttribute("aria-pressed", "true");
