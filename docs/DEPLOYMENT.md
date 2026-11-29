@@ -113,6 +113,19 @@ deploy would have no store, so `vercel.json` turns Git deployments off
 
 Run both services locally with `vercel dev`.
 
+Speed settings (measured on 29 Nov 2026: the app itself answers in ~4 ms, but a request from
+Egypt took ~330 ms because the function ran in Washington DC while the visitor entered Vercel
+in Frankfurt):
+
+* `"regions": ["fra1"]` runs the API in Frankfurt, the Vercel region closest to Egypt and the Gulf.
+* The API marks successful analytics GET answers as cacheable on Vercel's CDN for a day
+  (`Vercel-CDN-Cache-Control`) and in the browser for 5 minutes (`CDN_CACHE_SECONDS`,
+  `BROWSER_CACHE_SECONDS` in `api/main.py`). Raw postings (`/api/jobs`) and `/api/health`
+  are never cached on the CDN. Built assets under `/assets/` are cached for a year (their
+  file names change with every build).
+* After deploying a **new store**, purge the CDN so nobody gets yesterday's answers:
+  `vercel cache purge --type cdn --yes`.
+
 ## Rebuilding after data changes
 
 `python src/pipeline.py` → `python src/build_analytics.py` → restart the API (the store is
