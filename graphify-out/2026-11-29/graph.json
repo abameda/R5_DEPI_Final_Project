@@ -10407,7 +10407,7 @@
       "node_kind": "heading",
       "norm_label": "compare markets",
       "source_file": "docs/DASHBOARD_FEATURES.md",
-      "source_location": "L123"
+      "source_location": "L124"
     },
     {
       "id": "docs_dashboard_features_dashboard_features_and_navigation",
@@ -10431,7 +10431,7 @@
       "node_kind": "heading",
       "norm_label": "data & methodology",
       "source_file": "docs/DASHBOARD_FEATURES.md",
-      "source_location": "L166"
+      "source_location": "L167"
     },
     {
       "id": "docs_dashboard_features_employers",
@@ -10443,7 +10443,7 @@
       "node_kind": "heading",
       "norm_label": "employers",
       "source_file": "docs/DASHBOARD_FEATURES.md",
-      "source_location": "L110"
+      "source_location": "L111"
     },
     {
       "id": "docs_dashboard_features_geography",
@@ -10455,7 +10455,7 @@
       "node_kind": "heading",
       "norm_label": "geography",
       "source_file": "docs/DASHBOARD_FEATURES.md",
-      "source_location": "L105"
+      "source_location": "L106"
     },
     {
       "id": "docs_dashboard_features_global_exploration",
@@ -10479,7 +10479,7 @@
       "node_kind": "heading",
       "norm_label": "guided insights",
       "source_file": "docs/DASHBOARD_FEATURES.md",
-      "source_location": "L154"
+      "source_location": "L155"
     },
     {
       "id": "docs_dashboard_features_insight_builder",
@@ -10491,7 +10491,7 @@
       "node_kind": "heading",
       "norm_label": "insight builder",
       "source_file": "docs/DASHBOARD_FEATURES.md",
-      "source_location": "L158"
+      "source_location": "L159"
     },
     {
       "id": "docs_dashboard_features_job_explorer",
@@ -10575,7 +10575,7 @@
       "node_kind": "heading",
       "norm_label": "time & cohorts",
       "source_file": "docs/DASHBOARD_FEATURES.md",
-      "source_location": "L117"
+      "source_location": "L118"
     },
     {
       "id": "docs_dashboard_features_your_compass_compass_career_redirects_with_its_query_string",
@@ -10587,7 +10587,7 @@
       "node_kind": "heading",
       "norm_label": "your compass (`/compass`; `/career` redirects with its query string)",
       "source_file": "docs/DASHBOARD_FEATURES.md",
-      "source_location": "L131"
+      "source_location": "L132"
     },
     {
       "id": "docs_data_limitations_data_limitations_and_integrity",
@@ -11288,7 +11288,7 @@
       "node_kind": "heading",
       "norm_label": "2. tables",
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L43"
+      "source_location": "L44"
     },
     {
       "id": "docs_data_catalog_3_relationships",
@@ -11300,7 +11300,7 @@
       "node_kind": "heading",
       "norm_label": "3. relationships",
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L129"
+      "source_location": "L131"
     },
     {
       "id": "docs_data_catalog_4_coverage",
@@ -11312,7 +11312,7 @@
       "node_kind": "heading",
       "norm_label": "4. coverage",
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L138"
+      "source_location": "L140"
     },
     {
       "id": "docs_data_catalog_5_analytical_use_cases_supported",
@@ -11324,7 +11324,7 @@
       "node_kind": "heading",
       "norm_label": "5. analytical use cases supported",
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L149"
+      "source_location": "L151"
     },
     {
       "id": "docs_data_catalog_6_data_that_cannot_be_used_responsibly_and_how_the_dashboard_treats_it",
@@ -11336,7 +11336,7 @@
       "node_kind": "heading",
       "norm_label": "6. data that cannot be used responsibly (and how the dashboard treats it)",
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L156"
+      "source_location": "L158"
     },
     {
       "id": "docs_data_catalog_data_catalog",
@@ -11360,7 +11360,7 @@
       "node_kind": "heading",
       "norm_label": "`job_listings.csv` \u2192 store table `job_listings` (one row per posting \u00d7 platform)",
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L109"
+      "source_location": "L111"
     },
     {
       "id": "docs_data_catalog_job_skills_csv_store_table_job_skills_one_row_per_posting_skill",
@@ -11372,7 +11372,7 @@
       "node_kind": "heading",
       "norm_label": "`job_skills.csv` \u2192 store table `job_skills` (one row per posting \u00d7 skill)",
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L83"
+      "source_location": "L85"
     },
     {
       "id": "docs_data_catalog_jobs_clean_csv_store_table_jobs_one_row_per_unique_posting",
@@ -11384,7 +11384,7 @@
       "node_kind": "heading",
       "norm_label": "`jobs_clean.csv` \u2192 store table `jobs` (one row per unique posting)",
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L45"
+      "source_location": "L46"
     },
     {
       "id": "docs_data_catalog_reports_pipeline_stats_json_store_table_meta",
@@ -11396,7 +11396,7 @@
       "node_kind": "heading",
       "norm_label": "`reports/pipeline_stats.json` \u2192 store table `meta`",
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L124"
+      "source_location": "L126"
     },
     {
       "id": "docs_data_catalog_skills_dim_csv_store_table_skills",
@@ -11408,7 +11408,7 @@
       "node_kind": "heading",
       "norm_label": "`skills_dim.csv` \u2192 store table `skills`",
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L100"
+      "source_location": "L102"
     },
     {
       "id": "docs_metrics_career_planner",
@@ -11420,7 +11420,7 @@
       "node_kind": "heading",
       "norm_label": "career planner",
       "source_file": "docs/METRICS.md",
-      "source_location": "L103"
+      "source_location": "L105"
     },
     {
       "id": "docs_metrics_comparison_studio",
@@ -11432,7 +11432,7 @@
       "node_kind": "heading",
       "norm_label": "comparison studio",
       "source_file": "docs/METRICS.md",
-      "source_location": "L77"
+      "source_location": "L79"
     },
     {
       "id": "docs_metrics_counts",
@@ -11456,7 +11456,7 @@
       "node_kind": "heading",
       "norm_label": "employer report card",
       "source_file": "docs/METRICS.md",
-      "source_location": "L141"
+      "source_location": "L143"
     },
     {
       "id": "docs_metrics_geography",
@@ -11468,7 +11468,7 @@
       "node_kind": "heading",
       "norm_label": "geography",
       "source_file": "docs/METRICS.md",
-      "source_location": "L155"
+      "source_location": "L157"
     },
     {
       "id": "docs_metrics_guided_insights",
@@ -11480,7 +11480,7 @@
       "node_kind": "heading",
       "norm_label": "guided insights",
       "source_file": "docs/METRICS.md",
-      "source_location": "L178"
+      "source_location": "L180"
     },
     {
       "id": "docs_metrics_insight_builder",
@@ -11492,7 +11492,7 @@
       "node_kind": "heading",
       "norm_label": "insight builder",
       "source_file": "docs/METRICS.md",
-      "source_location": "L160"
+      "source_location": "L162"
     },
     {
       "id": "docs_metrics_metric_definitions",
@@ -11564,7 +11564,7 @@
       "node_kind": "heading",
       "norm_label": "time",
       "source_file": "docs/METRICS.md",
-      "source_location": "L68"
+      "source_location": "L70"
     },
     {
       "id": "docs_metrics_where_to_search_job_boards",
@@ -11576,7 +11576,7 @@
       "node_kind": "heading",
       "norm_label": "where to search (job boards)",
       "source_file": "docs/METRICS.md",
-      "source_location": "L120"
+      "source_location": "L122"
     },
     {
       "id": "docs_metrics_your_compass_global_skill_match",
@@ -11588,7 +11588,7 @@
       "node_kind": "heading",
       "norm_label": "your compass (global skill match)",
       "source_file": "docs/METRICS.md",
-      "source_location": "L85"
+      "source_location": "L87"
     },
     {
       "id": "src_collectors",
@@ -15148,7 +15148,7 @@
       "node_kind": "heading",
       "norm_label": "cleaning rules (summary)",
       "source_file": "README.md",
-      "source_location": "L154"
+      "source_location": "L158"
     },
     {
       "id": "readme_dashboard_modules",
@@ -15208,7 +15208,7 @@
       "node_kind": "heading",
       "norm_label": "outputs",
       "source_file": "README.md",
-      "source_location": "L129"
+      "source_location": "L132"
     },
     {
       "id": "readme_quick_start",
@@ -15244,7 +15244,7 @@
       "node_kind": "heading",
       "norm_label": "run",
       "source_file": "README.md",
-      "source_location": "L120"
+      "source_location": "L123"
     },
     {
       "id": "readme_setup",
@@ -45845,7 +45845,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DASHBOARD_FEATURES.md",
-      "source_location": "L105",
+      "source_location": "L106",
       "weight": 1.0
     },
     {
@@ -45856,7 +45856,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DASHBOARD_FEATURES.md",
-      "source_location": "L110",
+      "source_location": "L111",
       "weight": 1.0
     },
     {
@@ -45867,7 +45867,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DASHBOARD_FEATURES.md",
-      "source_location": "L117",
+      "source_location": "L118",
       "weight": 1.0
     },
     {
@@ -45878,7 +45878,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DASHBOARD_FEATURES.md",
-      "source_location": "L123",
+      "source_location": "L124",
       "weight": 1.0
     },
     {
@@ -45889,7 +45889,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DASHBOARD_FEATURES.md",
-      "source_location": "L131",
+      "source_location": "L132",
       "weight": 1.0
     },
     {
@@ -45900,7 +45900,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DASHBOARD_FEATURES.md",
-      "source_location": "L154",
+      "source_location": "L155",
       "weight": 1.0
     },
     {
@@ -45911,7 +45911,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DASHBOARD_FEATURES.md",
-      "source_location": "L158",
+      "source_location": "L159",
       "weight": 1.0
     },
     {
@@ -45922,7 +45922,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DASHBOARD_FEATURES.md",
-      "source_location": "L166",
+      "source_location": "L167",
       "weight": 1.0
     },
     {
@@ -45999,7 +45999,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L100",
+      "source_location": "L102",
       "weight": 1.0
     },
     {
@@ -46010,7 +46010,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L109",
+      "source_location": "L111",
       "weight": 1.0
     },
     {
@@ -46021,7 +46021,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L124",
+      "source_location": "L126",
       "weight": 1.0
     },
     {
@@ -46032,7 +46032,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
@@ -46043,7 +46043,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L83",
+      "source_location": "L85",
       "weight": 1.0
     },
     {
@@ -46054,7 +46054,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L129",
+      "source_location": "L131",
       "weight": 1.0
     },
     {
@@ -46065,7 +46065,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L138",
+      "source_location": "L140",
       "weight": 1.0
     },
     {
@@ -46076,7 +46076,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L149",
+      "source_location": "L151",
       "weight": 1.0
     },
     {
@@ -46087,7 +46087,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L156",
+      "source_location": "L158",
       "weight": 1.0
     },
     {
@@ -46098,7 +46098,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L43",
+      "source_location": "L44",
       "weight": 1.0
     },
     {
@@ -46626,7 +46626,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/METRICS.md",
-      "source_location": "L103",
+      "source_location": "L105",
       "weight": 1.0
     },
     {
@@ -46637,7 +46637,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/METRICS.md",
-      "source_location": "L120",
+      "source_location": "L122",
       "weight": 1.0
     },
     {
@@ -46648,7 +46648,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/METRICS.md",
-      "source_location": "L141",
+      "source_location": "L143",
       "weight": 1.0
     },
     {
@@ -46659,7 +46659,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/METRICS.md",
-      "source_location": "L155",
+      "source_location": "L157",
       "weight": 1.0
     },
     {
@@ -46670,7 +46670,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/METRICS.md",
-      "source_location": "L160",
+      "source_location": "L162",
       "weight": 1.0
     },
     {
@@ -46681,7 +46681,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/METRICS.md",
-      "source_location": "L178",
+      "source_location": "L180",
       "weight": 1.0
     },
     {
@@ -46730,17 +46730,6 @@
     },
     {
       "source": "docs_metrics_metric_definitions",
-      "target": "docs_metrics_time",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/METRICS.md",
-      "source_location": "L68",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_metrics_metric_definitions",
       "target": "docs_metrics_populations_and_filters",
       "relation": "contains",
       "_origin": "ast",
@@ -46752,13 +46741,24 @@
     },
     {
       "source": "docs_metrics_metric_definitions",
+      "target": "docs_metrics_time",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/METRICS.md",
+      "source_location": "L70",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_metrics_metric_definitions",
       "target": "docs_metrics_comparison_studio",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/METRICS.md",
-      "source_location": "L77",
+      "source_location": "L79",
       "weight": 1.0
     },
     {
@@ -46769,7 +46769,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/METRICS.md",
-      "source_location": "L85",
+      "source_location": "L87",
       "weight": 1.0
     },
     {
@@ -52489,18 +52489,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L120",
-      "weight": 1.0
-    },
-    {
-      "source": "readme_job_market_intelligence_skills_analytics_depi_r5_final_project",
-      "target": "readme_outputs",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "README.md",
-      "source_location": "L129",
+      "source_location": "L123",
       "weight": 1.0
     },
     {
@@ -52516,13 +52505,24 @@
     },
     {
       "source": "readme_job_market_intelligence_skills_analytics_depi_r5_final_project",
+      "target": "readme_outputs",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "L132",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_job_market_intelligence_skills_analytics_depi_r5_final_project",
       "target": "readme_cleaning_rules_summary",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L154",
+      "source_location": "L158",
       "weight": 1.0
     },
     {
@@ -56745,7 +56745,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/DATA_CATALOG.md",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0
     },
     {

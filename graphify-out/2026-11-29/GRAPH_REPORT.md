@@ -1,7 +1,7 @@
 # Graph Report - Business Inteligance  (2026-11-29)
 
 ## Corpus Check
-- 128 files · ~182,230 words
+- 128 files · ~182,501 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 3, .ico 2, .css 1)
 
