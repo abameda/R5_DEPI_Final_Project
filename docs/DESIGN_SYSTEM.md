@@ -2,7 +2,7 @@
 
 The visual and interaction rules of the dashboard. Source of truth for values:
 `frontend/src/styles.css` (tokens) and `frontend/src/lib/echarts.ts` (chart hues).
-`DESIGN.md` at the repository root records the same system in the Impeccable format.
+`DESIGN.md` at the repository root records the same system as machine-readable design tokens.
 
 ## Direction
 
@@ -18,10 +18,9 @@ web analytics tool.
   **area** is the share; brightness repeats it; hover/focus keeps the row and column lit
   and dims the rest; click or Enter opens the postings.
 
-Alternatives were generated from the audience's world (transit diagrams, statistical
-yearbooks, survey atlases, passports, drafting sheets, departure boards, mashrabiya) and
-the direction was chosen by a seeded roll, then raised with disciplines from six declined
-challengers: nothing labelled twice; a changed figure stays marked; focus dims the rest;
+The direction draws on the audience's world (transit diagrams, statistical yearbooks,
+survey atlases, passports, drafting sheets, departure boards, mashrabiya) and keeps a few
+disciplines: nothing labelled twice; a changed figure stays marked; focus dims the rest;
 one size does the work; the bright colour is always something you can press or have
 selected; columns never move, rows re-rank.
 

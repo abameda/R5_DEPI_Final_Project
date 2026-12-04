@@ -14,11 +14,13 @@ frontend/node_modules/
 frontend/dist/
 frontend/test-results/
 frontend/playwright-report/
-graphify-out/
-.claude/
-.impeccable/review/
+
+# Local tool folders, caches and generated output
+.*/
+*-out/
 
 # Not needed by either service
+/*.md
 notebooks/
 exports/
 *.pdf

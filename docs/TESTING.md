@@ -45,16 +45,15 @@ horizontal scroll on five pages. Accessibility scans on four pages.
 
 ## Independent reviews
 
-Three fresh-context reviewers were run on the finished build (no access to this
-conversation): an analytics/statistics/security reviewer, a front-end code/UX/a11y reviewer
-(verifying in the running app), and a design finish reviewer (against the direction
-contract and craft floor).
+The finished build went through three separate reviews: analytics, statistics and
+security; front-end code, UX and accessibility (checked in the running app); and a final
+design review against the design system.
 
 | Review | Confirmed findings | Outcome |
 |---|---|---|
 | Analytics & security | 13 | 12 fixed with regression tests (e.g. builder share denominators with a split, skill-category double counting, small salary groups, pairing insight built from team-added blocks, UNC path in the SPA route, raw-posting rate limit, CSV formula cells). 1 rejected with evidence: the reviewer proposed treating 7,450 "Inferred" merged rows as observed; every title × country group of those rows carries one identical list (63/63 groups) while "Original" groups vary (median 59 lists per group), so they are templates, not source data |
 | Front end | 17 confirmed + unconfirmed notes | All 17 fixed (incl. a crash after filter changes, drilldowns appending to OR facets, page counters not resetting, search swallowing spaces, ECharts overriding accessible names, focus-ring contrast, Segmented arrow keys, mobile detail visibility) plus the cheap unconfirmed items |
-| Design finish | 8 material fixes → 2 verdict passes | Pass 1: 4 resolved, 3 partial, 1 not visible, 3 regressions; pass 2: all resolved, disposition **ship** (scoped to the scored fixes) |
+| Design finish | 8 material fixes, 2 review passes | Pass 1: 4 resolved, 3 partial, 1 not visible, 3 regressions; pass 2: all resolved, approved to ship (scoped to the scored fixes) |
 
 ## Performance
 

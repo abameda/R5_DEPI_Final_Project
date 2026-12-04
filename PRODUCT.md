@@ -1,11 +1,7 @@
 # Product
 
-<!-- impeccable:product-schema 1 -->
-
 > Written from the project documentation (`Project Documentation33_final.pdf`) and the
-> dashboard brief. The user delegated product and design decisions ("make strong,
-> evidence-based choices without asking"); facts marked *(inferred)* were not confirmed
-> in an interview.
+> dashboard brief. Facts marked *(inferred)* were not confirmed with stakeholders.
 
 ## Platform
 
